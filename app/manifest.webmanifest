@@ -1,0 +1,30 @@
+{
+ "name": "Thư Viện Hóa 12 – Hệ thống học tập toàn năng",
+ "short_name": "Hóa 12",
+ "description": "Thư viện, phòng thi, phòng thí nghiệm ảo 3D, gia sư và lộ trình học Hóa học 12",
+ "start_url": "../",
+ "scope": "../",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f2f6f7",
+ "theme_color": "#155e75",
+ "lang": "vi",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
