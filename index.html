@@ -248,7 +248,7 @@ aside{display:grid;gap:22px;min-width:0}
 .gs-m.me{justify-self:end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}.gs-m.me p{margin:0}
 .gs-m.bot{justify-self:start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}.gs-m ul{padding-left:20px;margin:6px 0}.gs-m p{margin:6px 0}
 .gs-h{font-weight:700;font-size:16px}.gs-ch{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:1px 9px;margin-bottom:2px}
-.gs-ai{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.gs-ai p{margin:6px 0}.gs-ai-go{margin-top:10px}.gb-sol ol{margin:6px 0 6px 18px;padding:0}.gb-sol li{margin:5px 0}.gb-kq{color:var(--accent)}.gb-kt{margin-top:10px}.gb-kt summary{cursor:pointer;font-weight:600}.gs-ai-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gs-ai-txt{width:100%;box-sizing:border-box;margin-top:6px;font:13px/1.5 inherit;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}.gs-eq{font-family:var(--f-mono);font-size:14px;background:var(--surface);border-radius:6px;padding:6px 10px;display:inline-block;max-width:100%;overflow-x:auto}
+.gs-ai{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.gs-ai p{margin:6px 0}.gs-ai-go{margin-top:10px}.bt-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.gb-sol ol{margin:6px 0 6px 18px;padding:0}.gb-sol li{margin:5px 0}.gb-kq{color:var(--accent)}.gb-kt{margin-top:10px}.gb-kt summary{cursor:pointer;font-weight:600}.gs-ai-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gs-ai-txt{width:100%;box-sizing:border-box;margin-top:6px;font:13px/1.5 inherit;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}.gs-eq{font-family:var(--f-mono);font-size:14px;background:var(--surface);border-radius:6px;padding:6px 10px;display:inline-block;max-width:100%;overflow-x:auto}
 .gs-t{border-collapse:collapse;font-size:13.5px;margin:8px 0;display:block;overflow-x:auto;max-width:100%}.gs-t th,.gs-t td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.gs-t th{background:var(--surface)}
 .gs-links{display:flex;flex-wrap:wrap;gap:6px 14px}.gs-links a{color:var(--accent);font-weight:600}
 .gs-bank{margin-top:10px;display:grid;gap:6px}.gs-bank details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.gs-bank summary{cursor:pointer}.gs-bank li.k{font-weight:700;color:var(--ok)}
@@ -466,6 +466,7 @@ footer p{margin:0;opacity:.8;max-width:50ch}
 </div></footer>
 <button class="btn pwa-btn" id="pwaBtn" type="button" hidden>⬇ Cài ứng dụng</button>
 
+<script src="app/ngan-hang.js"></script>
 <script>
 /* ---------- DỮ LIỆU ---------- */
 // Mỗi mục menu là một chương Hóa học 12 (GDPT 2018); "chapters" là các bài trong chương, dùng làm bộ lọc
@@ -503,6 +504,7 @@ const RAW=[
  ['on-thi',1,'de-thi','Đề thi thử tốt nghiệp THPT 2026 môn Hóa học trường THPT Nguyễn Thị Giang (Phú Thọ) lần 1, có hướng dẫn giải',15,'2026-11-13','Mã đề 008','tai-lieu/de-thi-thu-tn-2026-hoa-thpt-nguyen-thi-giang-phu-tho-lan-1.pdf','nguyen-thi-giang-l1'],
  ['on-thi',1,'de-thi','Đề thi thử tốt nghiệp THPT 2026 môn Hóa học trường THPT Hưng Nhân (Hưng Yên) lần 1, có hướng dẫn giải',17,'2026-11-13','Mã đề 007','tai-lieu/de-thi-thu-tn-2026-hoa-thpt-hung-nhan-hung-yen-lan-1.pdf','hung-nhan-l1'],
  ['on-thi',1,'de-thi','Đề thi thử tốt nghiệp THPT 2026 môn Hóa học cụm trường Bắc Ninh 3 lần 1, có hướng dẫn giải',15,'2026-11-13','Mã đề 012','tai-lieu/de-thi-thu-tn-2026-hoa-cum-truong-bac-ninh-3-lan-1.pdf','cum-bac-ninh-3-l1'],
+ ['chuong-1',0,'chuyen-de','Chuyên đề Chương 1 – Bài 1: Ester – Lipid (lý thuyết, ví dụ mẫu, các dạng bài và bài tập tự luyện 3 phần theo cấu trúc mới; nguồn: Tailieuonthi.org)',49,'2026-12-09','RCOOR′','tai-lieu/chuyen-de-chuong-1-bai-1-ester-lipid.pdf'],
  ['chuong-1',0,'ly-thuyet','Tóm tắt lý thuyết trọng tâm Chương 1. Ester – lipid – kèm ví dụ và bài tập mẫu có lời giải',0,'2026-11-13','RCOOR′','','','c1'],
  ['chuong-2',0,'ly-thuyet','Tóm tắt lý thuyết trọng tâm Chương 2. Carbohydrate – kèm ví dụ và bài tập mẫu có lời giải',0,'2026-11-13','C₆H₁₂O₆','','','c2'],
  ['chuong-3',0,'ly-thuyet','Tóm tắt lý thuyết trọng tâm Chương 3. Hợp chất chứa nitrogen – kèm ví dụ và bài tập mẫu có lời giải',0,'2026-11-13','R–NH₂','','','c3'],
@@ -4394,6 +4396,7 @@ $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-aicopy]'
 /* ---------- LỘ TRÌNH HỌC CÁ NHÂN 5 NGÀY (dựa trên bản đồ năng lực) ---------- */
 const LT_CH={c1:'chuong-1',c2:'chuong-2',c3:'chuong-3',c4:'chuong-4',c5:'chuong-5',c6:'chuong-6',c7:'chuong-7',c8:'chuong-8'};
 function ltQs(t){const out=[];
+  if(typeof NH!=='undefined')NH.forEach(q=>{if(q[3]===t)out.push([gsSub(esc(q[0])).replace(/\s(\([a-e]\)|\([1-6]\))\s/g,'<br>$1 '),q[1].map(o=>gsSub(esc(o))),q[2],(q[4]?gsSub(esc(q[4]))+' ':'')+'<span class="note">(Nguồn: '+esc(q[5])+')</span>'])});
   EXAMS.filter(E=>E.kind!=='pilot'&&!E.sheet).forEach(E=>E.I.forEach(q=>{if(q[3]===t)out.push([q[0],q[1],q[2],q[4]])}));
   Object.values(GL).forEach(d=>{if(d.ch&&d.ch[0]===LT_CH[t])(d.quiz||[]).forEach(q=>out.push(q))});
   if(t==='c2')LABQ.forEach(q=>out.push(q));if(t==='c8')TITQ.forEach(q=>out.push(q));return out}
@@ -4519,19 +4522,27 @@ $('#view').addEventListener('submit',async e=>{if(e.target.id!=='gbForm')return;
 
 
 /* ---------- THƯ VIỆN: BÀI TẬP THEO CHƯƠNG (làm trực tiếp, có lời giải) ---------- */
-function viewQuizPost(p){const g=G(p.grade),t=p.kb.slice(2),qs=ltQs(t),key='bt-'+t,A=lsGet(key,{}),sub=!!A._sub,L='ABCD';
+/* Bài tập theo chương: chia ngân hàng câu hỏi thành các bộ 20 câu (thứ tự trộn cố định theo chương) */
+const BT_N=20;
+function btAll(t){return ltPick(ltQs(t),99999,[...t].reduce((a,c)=>a*31+c.charCodeAt(0),17)%9973+1)}
+function btSet(t,k){const all=btAll(t),n=Math.max(1,Math.ceil(all.length/BT_N));k=((k%n)+n)%n;return{qs:all.slice(k*BT_N,k*BT_N+BT_N),k,n,total:all.length}}
+function viewQuizPost(p){const g=G(p.grade),t=p.kb.slice(2),cur=+lsGet('btset-'+t,0),S=btSet(t,cur),qs=S.qs,key='bt-'+t+'-'+S.k,A=lsGet(key,{}),sub=!!A._sub,L='ABCD';
   const right=qs.filter((q,i)=>A[i]===q[2]).length,done=qs.filter((q,i)=>A[i]!=null).length;
+  const nav=`<div class="bt-nav"><button class="btn ghost" type="button" data-btset="${S.k-1}" data-t="${t}">‹ Bộ trước</button><b>Bộ ${S.k+1}/${S.n}</b><button class="btn ghost" type="button" data-btset="${S.k+1}" data-t="${t}">Bộ tiếp ›</button></div>`;
   return`<section><div class="crumbs"><a href="#">Trang chủ</a>›<a href="#${g.id}">${g.full}</a>›<span>Bài tập</span></div>
   <article class="box post kb-post"><span class="tag-type" style="--tc:var(--t-bai-tap)">Bài tập</span><h1>${p.title}</h1>
-  <p class="lead">${qs.length} câu trắc nghiệm về ${TOPICS[t]}, lấy từ đề thi thử và các thí nghiệm ảo của chương. Chọn đáp án cho từng câu rồi bấm “Nộp bài” để xem điểm và lời giải.</p>
-  ${sub?`<div class="sb-st ok bt-score"><b>Kết quả: ${right}/${qs.length} câu đúng (${Math.round(right/qs.length*100)}%)</b><button class="btn ghost" type="button" data-bt="redo" data-key="${key}">Làm lại</button></div>`:''}
-  <form class="lt-qs" id="btForm" data-key="${key}">${qs.map((q,i)=>{const a=A[i];return`<fieldset class="lt-q"><legend><b>Câu ${i+1}.</b> ${q[0]}</legend>${q[1].map((o,j)=>`<label class="${sub?(j===q[2]?'k':j===a?'x':''):''}"><input type="radio" name="bq${i}" value="${j}" ${a===j?'checked':''} ${sub?'disabled':''}>${L[j]}. ${o}</label>`).join('')}${sub?`<p class="ex-sol">${a===q[2]?'✓ Đúng. ':a==null?'Chưa chọn. ':'✗ Chưa đúng. '}Đáp án ${L[q[2]]}. ${q[3]||''}</p>`:''}</fieldset>`}).join('')}
+  <p class="lead">Ngân hàng <b>${S.total} câu</b> trắc nghiệm về ${TOPICS[t]}, lấy từ các đề thi thử tốt nghiệp THPT 2026 của các trường, Sở và các thí nghiệm ảo (đáp án đã kiểm chứng), chia thành <b>${S.n} bộ</b>, mỗi bộ ${BT_N} câu. Chọn đáp án rồi bấm “Nộp bài” để xem điểm và đáp án.</p>
+  ${nav}
+  ${sub?`<div class="sb-st ok bt-score"><b>Kết quả bộ ${S.k+1}: ${right}/${qs.length} câu đúng (${Math.round(right/qs.length*100)}%)</b><button class="btn ghost" type="button" data-bt="redo" data-key="${key}">Làm lại</button></div>`:''}
+  <form class="lt-qs" id="btForm" data-key="${key}" data-t="${t}" data-k="${S.k}">${qs.map((q,i)=>{const a=A[i];return`<fieldset class="lt-q"><legend><b>Câu ${i+1}.</b> ${q[0]}</legend>${q[1].map((o,j)=>`<label class="${sub?(j===q[2]?'k':j===a?'x':''):''}"><input type="radio" name="bq${i}" value="${j}" ${a===j?'checked':''} ${sub?'disabled':''}>${L[j]}. ${o}</label>`).join('')}${sub?`<p class="ex-sol">${a===q[2]?'✓ Đúng. ':a==null?'Chưa chọn. ':'✗ Chưa đúng. '}Đáp án ${L[q[2]]}. ${q[3]||''}</p>`:''}</fieldset>`}).join('')}
   ${sub?'':`<div class="ex-end"><p id="btLeft">Đã chọn ${done}/${qs.length} câu.</p><button class="btn" type="submit">Nộp bài</button></div>`}</form>
-  <p class="note" style="margin-top:12px">Ôn lại lý thuyết: <a href="#post-${(POSTS.find(x=>x.kb===t)||{}).id}">Tóm tắt lý thuyết ${g.full}</a> · <a href="#lo-trinh">Lộ trình học 5 ngày</a></p></article></section>`}
+  ${nav}
+  <p class="note" style="margin-top:12px">Ôn lại lý thuyết: <a href="#post-${(POSTS.find(x=>x.kb===t)||{}).id}">Tóm tắt lý thuyết ${g.full}</a> · <a href="#lo-trinh">Lộ trình học 5 ngày</a> · Gặp bài tính toán, thử <a href="#gia-su">Gia sư tự giải bài</a>.</p></article></section>`}
+$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-btset]');if(!b)return;lsSet('btset-'+b.dataset.t,+b.dataset.btset);render();window.scrollTo(0,0)});
 $('#view').addEventListener('change',e=>{const f=e.target.closest('#btForm');if(!f)return;const key=f.dataset.key,A=lsGet(key,{});A[+e.target.name.slice(2)]=+e.target.value;lsSet(key,A);const l=$('#btLeft');if(l)l.textContent=`Đã chọn ${Object.keys(A).filter(k=>k!=='_sub').length} câu.`});
-$('#view').addEventListener('submit',e=>{if(e.target.id!=='btForm')return;e.preventDefault();const key=e.target.dataset.key,A=lsGet(key,{});A._sub=1;lsSet(key,A);
-  const hs=lsGet('hs-info',null),t=key.slice(3),qs=ltQs(t),r=qs.filter((q,i)=>A[i]===q[2]).length;
-  if(hs&&typeof uuid==='function'){const q=lsGet('sb-queue',[]);q.push({_t:'hoat_dong',id:uuid(),ma_lop:hs.lop,ma_hs:hs.ma,ngay:null,nhiem_vu:`bai-tap:${t}: ${r}/${qs.length}`});lsSet('sb-queue',q);sbFlush()}
+$('#view').addEventListener('submit',e=>{if(e.target.id!=='btForm')return;e.preventDefault();const f=e.target,key=f.dataset.key,A=lsGet(key,{});A._sub=1;lsSet(key,A);
+  const hs=lsGet('hs-info',null),t=f.dataset.t,S=btSet(t,+f.dataset.k),qs=S.qs,r=qs.filter((q,i)=>A[i]===q[2]).length;
+  if(hs&&typeof uuid==='function'){const q=lsGet('sb-queue',[]);q.push({_t:'hoat_dong',id:uuid(),ma_lop:hs.lop,ma_hs:hs.ma,ngay:null,nhiem_vu:`bai-tap:${t} bộ ${S.k+1}: ${r}/${qs.length}`});lsSet('sb-queue',q);sbFlush()}
   render();window.scrollTo(0,0)});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-bt="redo"]');if(!b)return;lsSet(b.dataset.key,{});render();window.scrollTo(0,0)});
 
