@@ -248,7 +248,7 @@ aside{display:grid;gap:22px;min-width:0}
 .gs-m.me{justify-self:end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}.gs-m.me p{margin:0}
 .gs-m.bot{justify-self:start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}.gs-m ul{padding-left:20px;margin:6px 0}.gs-m p{margin:6px 0}
 .gs-h{font-weight:700;font-size:16px}.gs-ch{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:1px 9px;margin-bottom:2px}
-.gs-ai{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.gs-ai p{margin:6px 0}.gs-ai-go{margin-top:10px}.gs-eq{font-family:var(--f-mono);font-size:14px;background:var(--surface);border-radius:6px;padding:6px 10px;display:inline-block;max-width:100%;overflow-x:auto}
+.gs-ai{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.gs-ai p{margin:6px 0}.gs-ai-go{margin-top:10px}.gs-ai-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gs-ai-txt{width:100%;box-sizing:border-box;margin-top:6px;font:13px/1.5 inherit;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}.gs-eq{font-family:var(--f-mono);font-size:14px;background:var(--surface);border-radius:6px;padding:6px 10px;display:inline-block;max-width:100%;overflow-x:auto}
 .gs-t{border-collapse:collapse;font-size:13.5px;margin:8px 0;display:block;overflow-x:auto;max-width:100%}.gs-t th,.gs-t td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.gs-t th{background:var(--surface)}
 .gs-links{display:flex;flex-wrap:wrap;gap:6px 14px}.gs-links a{color:var(--accent);font-weight:600}
 .gs-bank{margin-top:10px;display:grid;gap:6px}.gs-bank details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.gs-bank summary{cursor:pointer}.gs-bank li.k{font-weight:700;color:var(--ok)}
@@ -4131,27 +4131,37 @@ function gsAnswer(q){const fs=gsFindFormulas(q),rest=gsTok(q.replace(/[A-Z\(\[][
   if(!r.length||r[0].s<1.2){return{html:`<p>Mình chưa có sẵn câu trả lời chắc chắn cho câu này. Bạn thử hỏi ngắn gọn hơn, có tên chất hoặc tên phản ứng, ví dụ <i>“tráng bạc”</i>, <i>“lực base amine”</i>, <i>“xà phòng hóa chất béo”</i>.</p>${fs.length?gsMolar(fs):''}`,rel:r.slice(0,3).map(x=>x.k),bank}}
   const k=r[0].k;return{k,html:`${GS_TOP[k[1]]?`<span class="gs-ch">${GS_TOP[k[1]]}</span>`:''}<p class="gs-h">${gsSub(k[2])}</p>${gsSub(k[4])}${fs.length?gsMolar(fs):''}${k[5].length?`<p class="gs-links">${k[5].map(([t,h])=>`<a href="${h}">${t} ›</a>`).join('')}</p>`:''}`,rel:r.slice(1,4).filter(x=>x.s>r[0].s*0.35).map(x=>x.k),bank}}
 function gsBankHtml(b){return b.length?`<div class="gs-bank"><p class="note">Bài tập có lời giải liên quan:</p>${b.map(x=>`<details><summary>${gsSub(x.q)}</summary>${x.opts?`<ul>${x.opts.map((o,j)=>`<li${'ABCD'[j]===x.key?' class="k"':''}><b>${'ABCD'[j]}.</b> ${o}</li>`).join('')}</ul>`:''}<p class="ex-sol"><b>Đáp án: ${x.key||esc(String(x.a))}.</b> ${x.ex}</p><p class="note">Nguồn: ${esc(x.src)}</p></details>`).join('')}</div>`:''}
-/* ---- Gia sư AI (Gemini qua hàm Supabase gia-su-ai; khóa nằm ở máy chủ) ---- */
-function aiFmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/^\s*[-*] (.*)$/gm,'• $1').replace(/([A-Za-z\)\]])(\d+)/g,(m,a,n)=>a+n.replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c])).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}
+/* ---- Hỏi AI bên ngoài (cách 2): trang soạn sẵn câu hỏi kèm kiến thức SGK, sao chép rồi mở ứng dụng AI miễn phí.
+   Trang không gửi gì tới dịch vụ AI; học sinh tự dán vào tài khoản của mình. ---- */
 function aiCtx(q){const pl=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-  return gsSearch(q).slice(0,3).map(x=>`[${GS_TOP[x.k[1]]||'Hóa 12'}] ${x.k[2]}: ${pl(x.k[4])}`).join('\n').slice(0,3500)}
-async function gsAskAI(i){const m=GS.msgs[i];if(!m||m.ai)return;const q=m.q;m.ai={wait:1};gsPaint();
-  try{const r=await fetch(SB_URL+'/functions/v1/gia-su-ai',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:JSON.stringify({q,ctx:aiCtx(q)})});
-    const d=await r.json().catch(()=>({}));m.ai=d.text?{text:d.text,left:d.con_lai}:{err:d.msg||'Gia sư AI chưa trả lời được, bạn thử lại sau nhé.'}}
-  catch(e){m.ai={err:'Không kết nối được tới gia sư AI. Kiểm tra mạng rồi thử lại.'}}
-  gsPaint()}
+  return gsSearch(q).slice(0,3).map(x=>`- ${x.k[2]} (${GS_TOP[x.k[1]]||'Hóa 12'}): ${pl(x.k[4])}`).join('\n').slice(0,2500)}
+function aiPrompt(q){const c=aiCtx(q);
+  return`Bạn là gia sư Hóa học lớp 12 (chương trình GDPT 2018 của Việt Nam). Hãy trả lời bằng tiếng Việt, giải thích từng bước, ngắn gọn, dễ hiểu cho học sinh.
+- Dùng tên chất theo IUPAC như sách giáo khoa mới (ví dụ ethyl acetate, sodium hydroxide).
+- Bài tính toán: viết phương trình, tính số mol, ghi rõ đơn vị; nguyên tử khối H=1, C=12, N=14, O=16, Na=23, Mg=24, Al=27, S=32, Cl=35,5, K=39, Ca=40, Fe=56, Cu=64, Zn=65, Ag=108, Ba=137.
+- Dùng dấu phẩy thập phân (0,5). Nếu không chắc chắn, hãy nói rõ.
+${c?`\nKiến thức tham khảo (theo SGK):\n${c}\n`:''}
+Câu hỏi: ${q}`}
+const AI_APPS=[['Gemini','https://gemini.google.com/app'],['ChatGPT','https://chatgpt.com/']];
+async function aiCopy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+  const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
 function gsPaint(){const log=$('#gsLog');if(log)log.innerHTML=GS.msgs.map(gsMsgHtml).join('')}
 function gsMsgHtml(m,i){if(m.me)return`<div class="gs-m me"><p>${esc(m.q)}</p></div>`;const a=m.a;
-  const ai=m.ai?(m.ai.wait?`<div class="gs-ai"><p class="note">Gia sư AI đang suy nghĩ…</p></div>`:m.ai.err?`<div class="gs-ai"><p class="sb-st err">${esc(m.ai.err)}</p><button class="btn ghost" type="button" data-gsai-retry="${i}">Thử lại</button></div>`
-    :`<div class="gs-ai"><p class="gs-ch">Gia sư AI</p>${aiFmt(m.ai.text)}<p class="note">Câu trả lời do AI tạo, có thể sai. Hãy đối chiếu SGK hoặc hỏi thầy cô.${m.ai.left!=null?` Còn ${m.ai.left} lượt hỏi AI hôm nay.`:''}</p></div>`)
-    :(m.q?`<div class="gs-ai-go"><button class="btn ghost" type="button" data-gsai="${i}">Hỏi Gia sư AI (giải chi tiết)</button></div>`:'');
+  const ai=m.ai?`<div class="gs-ai"><p class="gs-ch">Hỏi AI giải chi tiết</p>
+      <p>Bấm một nút dưới đây: câu hỏi (kèm hướng dẫn và kiến thức SGK) sẽ được <b>sao chép</b>, rồi ứng dụng AI mở ở tab mới. Ở đó, bạn <b>dán</b> vào ô chat (giữ ngón tay vào ô → <i>Dán</i>, hoặc <b>Ctrl+V</b>) rồi gửi.</p>
+      <div class="gs-ai-btns">${AI_APPS.map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener" data-aicopy="${i}">Sao chép &amp; mở ${n}</a>`).join('')}<button class="btn ghost" type="button" data-aicopy="${i}">Chỉ sao chép</button></div>
+      ${m.ai.ok?`<p class="sb-st ok">✓ Đã sao chép câu hỏi. Dán vào ô chat của ứng dụng AI rồi gửi.</p>`:m.ai.fail?`<p class="sb-st err">Máy chưa cho sao chép tự động. Hãy giữ ngón tay vào khung dưới, chọn tất cả rồi sao chép.</p>`:''}
+      <details${m.ai.fail?' open':''}><summary>Xem nội dung sẽ sao chép</summary><textarea class="gs-ai-txt" readonly rows="8">${esc(aiPrompt(m.q))}</textarea></details>
+      <p class="note">Ứng dụng AI là dịch vụ bên ngoài, dùng tài khoản riêng của bạn theo quy định độ tuổi của ứng dụng đó. Trang này không gửi thông tin của bạn đi. Câu trả lời của AI có thể sai, hãy đối chiếu SGK hoặc hỏi thầy cô.</p></div>`
+    :(m.q?`<div class="gs-ai-go"><button class="btn ghost" type="button" data-gsai="${i}">Hỏi AI giải chi tiết</button></div>`:'');
   return`<div class="gs-m bot">${a.html}${gsBankHtml(a.bank)}${a.rel.length?`<div class="gs-rel"><span class="note">Có thể bạn muốn hỏi:</span>${a.rel.map(k=>`<button class="chip" type="button" data-gs="${esc(k[2])}">${gsSub(k[2])}</button>`).join('')}</div>`:''}${ai}</div>`}
 function viewTutor(){const w=gsWeak(),weak=w.filter(x=>x.pc<80&&TOPICS[x.k]);
   const sug=weak.length?KB.filter(k=>k[1]===weak[0].k).slice(0,4).map(k=>k[2]):GS_START;
   const card=w.length?`<div class="box gs-card"><b>Gợi ý riêng cho bạn</b><p>${weak.length?`Theo các bài bạn đã làm trong phòng thi, phần <b>${TOPICS[weak[0].k]}</b> mới đạt <b>${weak[0].pc}%</b>${weak[1]?`, phần ${TOPICS[weak[1].k]} đạt ${weak[1].pc}%`:''}. Hãy hỏi gia sư các nội dung dưới đây:`:'Bạn đang làm tốt tất cả các chủ đề đã thi. Hãy thử các câu hỏi nâng cao:'}</p></div>`
     :`<div class="box gs-card"><b>Gợi ý riêng cho bạn</b><p>Làm một đề ở <a href="#phong-thi">Phòng thi</a>, gia sư sẽ biết phần nào bạn còn yếu và gợi ý đúng nội dung cần ôn.</p></div>`;
   return`<section><div class="crumbs"><a href="#">Trang chủ</a>›<span>Gia sư Hóa 12</span></div>
-  <div class="page-h"><h1>Gia sư Hóa 12</h1><p>Hỏi bất kì kiến thức nào trong 8 chương Hóa học 12, từ Ester – lipid đến Kim loại chuyển tiếp và phức chất; gõ công thức (ví dụ C6H12O6) để tính khối lượng mol. Câu trả lời lấy từ kho kiến thức biên soạn theo SGK, kèm bài tập có lời giải. Muốn giải chi tiết bài mới, bấm <b>Hỏi Gia sư AI</b> dưới câu trả lời.</p></div>
+  <div class="page-h"><h1>Gia sư Hóa 12</h1><p>Hỏi bất kì kiến thức nào trong 8 chương Hóa học 12, từ Ester – lipid đến Kim loại chuyển tiếp và phức chất; gõ công thức (ví dụ C6H12O6) để tính khối lượng mol. Câu trả lời lấy từ kho kiến thức biên soạn theo SGK, kèm bài tập có lời giải. Muốn giải chi tiết bài mới, bấm <b>Hỏi AI giải chi tiết</b> dưới câu trả lời: câu hỏi được soạn sẵn kèm kiến thức SGK để dán vào ứng dụng AI miễn phí.</p></div>
   ${card}<div class="box gs-chat"><div class="gs-log" id="gsLog" aria-live="polite">${GS.msgs.length?GS.msgs.map(gsMsgHtml).join(''):`<div class="gs-m bot"><p>Chào bạn! Mình là gia sư Hóa 12. Bạn muốn ôn phần nào? Chọn một câu gợi ý hoặc tự gõ câu hỏi bên dưới.</p></div>`}</div>
   <div class="gs-sug">${sug.map(s=>`<button class="chip" type="button" data-gs="${esc(s)}">${gsSub(esc(s))}</button>`).join('')}</div>
   <form class="gs-form" id="gsForm"><input id="gsQ" type="text" maxlength="200" placeholder="Nhập câu hỏi, ví dụ: tính chất của saccharose" autocomplete="off" aria-label="Câu hỏi"><button class="btn" type="submit">Hỏi</button></form></div></section>`}
@@ -4159,7 +4169,9 @@ function gsAsk(q){q=q.trim();if(!q)return;const a=gsAnswer(q);GS.msgs.push({me:1
   const log=$('#gsLog');if(!log)return;log.innerHTML=GS.msgs.map(gsMsgHtml).join('');const last=log.lastElementChild;last.scrollIntoView({behavior:'smooth',block:'start'})}
 $('#view').addEventListener('submit',e=>{if(e.target.id!=='gsForm')return;e.preventDefault();const i=$('#gsQ');gsAsk(i.value);i.value=''});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(b)gsAsk(b.dataset.gs)});
-$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-gsai],[data-gsai-retry]');if(!b)return;const i=+(b.dataset.gsai??b.dataset.gsaiRetry);if(b.dataset.gsaiRetry!=null&&GS.msgs[i])GS.msgs[i].ai=null;gsAskAI(i)});
+$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-gsai]');if(!b)return;const m=GS.msgs[+b.dataset.gsai];if(m){m.ai={};gsPaint()}});
+$('#view').addEventListener('click',e=>{const b=e.target.closest('[data-aicopy]');if(!b)return;const m=GS.msgs[+b.dataset.aicopy];if(!m)return;
+  aiCopy(aiPrompt(m.q)).then(ok=>{m.ai=ok?{ok:1}:{fail:1};gsPaint()})});
 
 
 /* ---------- LỘ TRÌNH HỌC CÁ NHÂN 5 NGÀY (dựa trên bản đồ năng lực) ---------- */
