@@ -248,7 +248,7 @@ aside{display:grid;gap:22px;min-width:0}
 .gs-m.me{justify-self:end;background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:4px}.gs-m.me p{margin:0}
 .gs-m.bot{justify-self:start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}.gs-m ul{padding-left:20px;margin:6px 0}.gs-m p{margin:6px 0}
 .gs-h{font-weight:700;font-size:16px}.gs-ch{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:1px 9px;margin-bottom:2px}
-.gs-ai{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.gs-ai p{margin:6px 0}.gs-ai-go{margin-top:10px}.gs-ai-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gs-ai-txt{width:100%;box-sizing:border-box;margin-top:6px;font:13px/1.5 inherit;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}.gs-eq{font-family:var(--f-mono);font-size:14px;background:var(--surface);border-radius:6px;padding:6px 10px;display:inline-block;max-width:100%;overflow-x:auto}
+.gs-ai{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.gs-ai p{margin:6px 0}.gs-ai-go{margin-top:10px}.gb-sol ol{margin:6px 0 6px 18px;padding:0}.gb-sol li{margin:5px 0}.gb-kq{color:var(--accent)}.gb-kt{margin-top:10px}.gb-kt summary{cursor:pointer;font-weight:600}.gs-ai-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.gs-ai-txt{width:100%;box-sizing:border-box;margin-top:6px;font:13px/1.5 inherit;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px}.gs-eq{font-family:var(--f-mono);font-size:14px;background:var(--surface);border-radius:6px;padding:6px 10px;display:inline-block;max-width:100%;overflow-x:auto}
 .gs-t{border-collapse:collapse;font-size:13.5px;margin:8px 0;display:block;overflow-x:auto;max-width:100%}.gs-t th,.gs-t td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}.gs-t th{background:var(--surface)}
 .gs-links{display:flex;flex-wrap:wrap;gap:6px 14px}.gs-links a{color:var(--accent);font-weight:600}
 .gs-bank{margin-top:10px;display:grid;gap:6px}.gs-bank details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.gs-bank summary{cursor:pointer}.gs-bank li.k{font-weight:700;color:var(--ok)}
@@ -4124,7 +4124,7 @@ function gsWeak(){const tot={};EXAMS.forEach(E=>{const s=exLoad(E.id);if(!s||!s.
   return Object.entries(tot).map(([k,v])=>({k,pc:Math.round(v.ok/v.all*100)})).sort((a,b)=>a.pc-b.pc)}
 const GS={msgs:[]};
 const GS_TOP={c1:'Chương 1 · Ester – lipid',c2:'Chương 2 · Carbohydrate',c3:'Chương 3 · Hợp chất chứa nitrogen',c4:'Chương 4 · Polymer',c5:'Chương 5 · Pin điện và điện phân',c6:'Chương 6 · Đại cương về kim loại',c7:'Chương 7 · Nhóm IA và IIA',c8:'Chương 8 · Kim loại chuyển tiếp, phức chất',nen:'Phương pháp chung'};
-const GS_START=['Glucose có những tính chất hóa học nào?','So sánh lực base của các amine','Trùng hợp và trùng ngưng khác nhau thế nào?','Pin Zn–Cu hoạt động ra sao?','Ăn mòn điện hóa là gì?','Nước cứng và cách làm mềm','Phức chất là gì?','Tính khối lượng mol C6H12O6'];
+const GS_START=['Cho 18 gam glucose tráng bạc hoàn toàn, tính khối lượng Ag','Thủy phân 8,8 gam ethyl acetate bằng NaOH, tính khối lượng muối','Hòa tan 5,4 gam Al trong HCl dư, tính thể tích H2','Glucose có những tính chất hóa học nào?','So sánh lực base của các amine','Trùng hợp và trùng ngưng khác nhau thế nào?','Pin Zn–Cu hoạt động ra sao?','Ăn mòn điện hóa là gì?','Phức chất là gì?','Tính khối lượng mol C6H12O6'];
 function gsAnswer(q){const fs=gsFindFormulas(q),rest=gsTok(q.replace(/[A-Z\(\[][A-Za-z0-9₀-₉\(\)\[\]]*/g,' ')).filter(w=>!['tinh','khoi','luong','mol','phan','tu','m','nguyen','tu'].includes(w));
   if(fs.length&&!rest.length&&!/[\]\)A-Za-z0-9₀-₉][+\-−⁺⁻]/.test(q))return{html:`<p>Khối lượng mol (nguyên tử khối làm tròn như trong đề thi):</p>${gsMolar(fs)}`,rel:[],bank:[]};
   const r=gsSearch(q);const bank=gsBankSearch(q);
@@ -4161,11 +4161,228 @@ function viewTutor(){const w=gsWeak(),weak=w.filter(x=>x.pc<80&&TOPICS[x.k]);
   const card=w.length?`<div class="box gs-card"><b>Gợi ý riêng cho bạn</b><p>${weak.length?`Theo các bài bạn đã làm trong phòng thi, phần <b>${TOPICS[weak[0].k]}</b> mới đạt <b>${weak[0].pc}%</b>${weak[1]?`, phần ${TOPICS[weak[1].k]} đạt ${weak[1].pc}%`:''}. Hãy hỏi gia sư các nội dung dưới đây:`:'Bạn đang làm tốt tất cả các chủ đề đã thi. Hãy thử các câu hỏi nâng cao:'}</p></div>`
     :`<div class="box gs-card"><b>Gợi ý riêng cho bạn</b><p>Làm một đề ở <a href="#phong-thi">Phòng thi</a>, gia sư sẽ biết phần nào bạn còn yếu và gợi ý đúng nội dung cần ôn.</p></div>`;
   return`<section><div class="crumbs"><a href="#">Trang chủ</a>›<span>Gia sư Hóa 12</span></div>
-  <div class="page-h"><h1>Gia sư Hóa 12</h1><p>Hỏi bất kì kiến thức nào trong 8 chương Hóa học 12, từ Ester – lipid đến Kim loại chuyển tiếp và phức chất; gõ công thức (ví dụ C6H12O6) để tính khối lượng mol. Câu trả lời lấy từ kho kiến thức biên soạn theo SGK, kèm bài tập có lời giải. Muốn giải chi tiết bài mới, bấm <b>Hỏi AI giải chi tiết</b> dưới câu trả lời: câu hỏi được soạn sẵn kèm kiến thức SGK để dán vào ứng dụng AI miễn phí.</p></div>
+  <div class="page-h"><h1>Gia sư Hóa 12</h1><p>Hỏi bất kì kiến thức nào trong 8 chương Hóa học 12, từ Ester – lipid đến Kim loại chuyển tiếp và phức chất; gõ công thức (ví dụ C6H12O6) để tính khối lượng mol. Câu trả lời lấy từ kho kiến thức biên soạn theo SGK, kèm bài tập có lời giải. Gõ đề bài tính toán có số liệu (tráng bạc, lên men, xà phòng hóa, thủy phân ester, amine – amino acid, kim loại + acid, điện phân), gia sư <b>tự giải từng bước</b>. Câu hỏi khác, bấm <b>Hỏi AI giải chi tiết</b> dưới câu trả lời: câu hỏi được soạn sẵn kèm kiến thức SGK để dán vào ứng dụng AI miễn phí.</p></div>
   ${card}<div class="box gs-chat"><div class="gs-log" id="gsLog" aria-live="polite">${GS.msgs.length?GS.msgs.map(gsMsgHtml).join(''):`<div class="gs-m bot"><p>Chào bạn! Mình là gia sư Hóa 12. Bạn muốn ôn phần nào? Chọn một câu gợi ý hoặc tự gõ câu hỏi bên dưới.</p></div>`}</div>
   <div class="gs-sug">${sug.map(s=>`<button class="chip" type="button" data-gs="${esc(s)}">${gsSub(esc(s))}</button>`).join('')}</div>
   <form class="gs-form" id="gsForm"><input id="gsQ" type="text" maxlength="200" placeholder="Nhập câu hỏi, ví dụ: tính chất của saccharose" autocomplete="off" aria-label="Câu hỏi"><button class="btn" type="submit">Hỏi</button></form></div></section>`}
-function gsAsk(q){q=q.trim();if(!q)return;const a=gsAnswer(q);GS.msgs.push({me:1,q},{a,q});GS.msgs=GS.msgs.slice(-30);
+/* ---------- GIA SƯ TỰ GIẢI BÀI TẬP TÍNH TOÁN (không dùng AI, chạy ngay trên máy) ----------
+   Nhận dạng các dạng bài hay gặp trong Hóa 12, đọc số liệu trong đề và trình bày lời giải từng bước.
+   Trả về HTML lời giải, hoặc null nếu không nhận dạng được dạng bài. */
+const GB_F = 96485;
+const gbN = s => parseFloat(String(s).replace(',', '.'));
+const gbFmt = (x, d = 3) => { if (!isFinite(x)) return '?'; const r = Math.round(x * 10 ** d) / 10 ** d; return String(r).replace('.', ','); };
+const gbSub = s => String(s).replace(/(\d+)/g, m => m.replace(/\d/g, c => '₀₁₂₃₄₅₆₇₈₉'[c]));
+const gbNorm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+
+/* Đọc các đại lượng: mỗi số kèm đơn vị và đoạn chữ ngay sau/ngay trước (để biết số đó thuộc chất nào) */
+function gbQty(q) {
+  const t = gbNorm(q), out = [];
+  const re = /(?<![a-z0-9.,])(\d+(?:[.,]\d+)?)\s*(kg|gam|gram|g|mol|lit|l|ml|%|ampe|a|giay|s|phut|gio|h)(?![a-z0-9])/g;
+  let m;
+  while ((m = re.exec(t))) {
+    let v = gbN(m[1]), u = m[2];
+    if (u === 'kg') { v *= 1000; u = 'g'; }
+    if (u === 'gam' || u === 'gram') u = 'g';
+    if (u === 'ml') { v /= 1000; u = 'l'; }
+    if (u === 'lit') u = 'l';
+    if (u === 'ampe') u = 'a';
+    if (u === 'giay') u = 's';
+    if (u === 'phut') { v *= 60; u = 's'; }
+    if (u === 'gio' || u === 'h') { v *= 3600; u = 's'; }
+    out.push({ v, u, raw: m[1] + ' ' + m[2], after: t.slice(m.index + m[0].length, m.index + m[0].length + 40), before: t.slice(Math.max(0, m.index - 40), m.index) });
+  }
+  return out;
+}
+/* Hiệu suất: chỉ lấy % đứng gần chữ "hiệu suất" (để không nhầm với nồng độ %) */
+function gbH(t) { const m = t.match(/hieu suat[^%\d]{0,25}(\d+(?:[.,]\d+)?)\s*%/) || t.match(/(\d+(?:[.,]\d+)?)\s*%[^.]{0,12}hieu suat/); return m ? gbN(m[1]) / 100 : 1; }
+const gbVm = t => /dktc|dieu kien tieu chuan/.test(t) ? 22.4 : 24.79;
+const gbVmNote = Vm => Vm === 22.4 ? 'đktc: 22,4 L/mol' : 'đkc (25 °C, 1 bar): 24,79 L/mol';
+/* Tìm đại lượng có đơn vị u mà chữ ngay sau (hoặc ngay trước) khớp mẫu */
+function gbPick(Q, u, re) { return Q.find(x => x.u === u && re.test(x.after.slice(0, 22))) || Q.find(x => x.u === u && /^\s*([,.;:)]|$|thi |va |da |tac |vao |trong |bang |voi |phan |nay )/.test(x.after) && re.test(x.before.slice(-22))); }
+function gbMass(Q, re, t) {
+  // "200 gam dung dịch glucose 9%" → khối lượng chất tan
+  const dd = Q.find(x => x.u === 'g' && /^\s*(dung dich|dd)/.test(x.after) && re.test(x.after));
+  if (dd) { const c = Q.find(x => x.u === '%' && !/hieu suat/.test(x.before.slice(-20)) && x !== dd); if (c) return { v: dd.v * c.v / 100, note: `Khối lượng chất tan = ${gbFmt(dd.v)} × ${gbFmt(c.v)}% = ${gbFmt(dd.v * c.v / 100)} g` }; }
+  const x = gbPick(Q, 'g', re); return x ? { v: x.v } : null;
+}
+const gbStep = (arr, note) => `<div class="gb-sol"><p class="gs-ch">Lời giải từng bước (tự động)</p><ol>${arr.map(s => `<li>${s}</li>`).join('')}</ol>${note ? `<p class="note">${note}</p>` : ''}<p class="note">Lời giải do hệ thống tự nhận dạng dạng bài. Nếu đề có thêm dữ kiện khác (hỗn hợp, phản ứng phụ…), hãy hỏi thầy cô hoặc bấm “Hỏi AI giải chi tiết”.</p></div>`;
+const gbAns = s => `<b class="gb-kq">${s}</b>`;
+
+/* 1. Tráng bạc */
+function gbTrangBac(q, t, Q) {
+  if (!/trang (bac|guong)|agno3|\bag\b|bac kim loai/.test(t)) return null;
+  const S = [['glucose', 'C6H12O6', 180, 2], ['fructose', 'C6H12O6', 180, 2], ['maltose', 'C12H22O11', 342, 2], ['saccharose', 'C12H22O11', 342, 4]];
+  const s = S.find(x => t.includes(x[0])); if (!s) return null;
+  const [name, f, M, k0] = s, H = gbH(t);
+  if (name === 'saccharose' && !/thuy phan/.test(t)) return gbStep([`Saccharose <b>không</b> có nhóm –CHO nên <b>không tráng bạc</b>. Phải thủy phân saccharose trước (tạo glucose + fructose), sau đó mới tráng bạc.`]);
+  const steps = [];
+  if (name === 'saccharose') steps.push(`Thủy phân: C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose); cả hai đều tráng bạc → 1 saccharose cho <b>4 Ag</b>.`);
+  else steps.push(`${name[0].toUpperCase() + name.slice(1)} (${gbSub(f)}) tráng bạc: 1 mol ${name} → <b>2 mol Ag</b>${name === 'fructose' ? ' (trong môi trường kiềm fructose chuyển thành glucose)' : ''}.`);
+  const ms = gbMass(Q, new RegExp(name), t), ns = gbPick(Q, 'mol', new RegExp(name)), mAg = gbPick(Q, 'g', /^\s*(ag|bac)\b/);
+  if (ms || ns) {
+    if (ms && ms.note) steps.push(ms.note);
+    const n = ns ? ns.v : ms.v / M; if (!ns) steps.push(`n(${name}) = ${gbFmt(ms.v)} : ${M} = ${gbFmt(n, 4)} mol`);
+    const nAg = n * k0 * H; steps.push(`n(Ag) = ${k0} × ${gbFmt(n, 4)}${H < 1 ? ` × ${gbFmt(H * 100)}%` : ''} = ${gbFmt(nAg, 4)} mol`);
+    steps.push(gbAns(`m(Ag) = ${gbFmt(nAg, 4)} × 108 = ${gbFmt(nAg * 108, 2)} gam`));
+    return gbStep(steps);
+  }
+  if (mAg) {
+    const nAg = mAg.v / 108; steps.push(`n(Ag) = ${gbFmt(mAg.v)} : 108 = ${gbFmt(nAg, 4)} mol`);
+    const n = nAg / k0 / H; steps.push(`n(${name}) = ${gbFmt(nAg, 4)} : ${k0}${H < 1 ? ` : ${gbFmt(H * 100)}%` : ''} = ${gbFmt(n, 4)} mol`);
+    steps.push(gbAns(`m(${name}) = ${gbFmt(n, 4)} × ${M} = ${gbFmt(n * M, 2)} gam`));
+    return gbStep(steps);
+  }
+  return null;
+}
+
+/* 2. Lên men glucose / tinh bột → ethanol + CO2 */
+function gbLenMen(q, t, Q) {
+  if (!/len men/.test(t)) return null;
+  const tb = /tinh bot|cellulose|xenlulozo/.test(t), H = gbH(t), Vm = gbVm(t);
+  const name = tb ? (/tinh bot/.test(t) ? 'tinh bột' : 'cellulose') : 'glucose', M = tb ? 162 : 180, k = tb ? 2 : 2;
+  const steps = [tb ? `(C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆; C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. Mỗi mắt xích C₆H₁₀O₅ (M = 162) cho 2 C₂H₅OH và 2 CO₂.` : `C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (men rượu, 30–35 °C).`];
+  const m0 = gbMass(Q, tb ? /tinh bot|cellulose|xenlulozo/ : /glucose/, t);
+  const mEt = gbPick(Q, 'g', /^\s*(ethanol|ancol|ruou|c2h5oh)/), vCO2 = gbPick(Q, 'l', /^\s*(khi\s*)?co2/), kt = gbPick(Q, 'g', /^\s*(ket tua|caco3)/);
+  if (m0) {
+    if (m0.note) steps.push(m0.note);
+    const n = m0.v / M; steps.push(`n(${tb ? 'C₆H₁₀O₅' : 'glucose'}) = ${gbFmt(m0.v)} : ${M} = ${gbFmt(n, 4)} mol`);
+    const np = n * k * H; steps.push(`n(C₂H₅OH) = n(CO₂) = ${k} × ${gbFmt(n, 4)}${H < 1 ? ` × ${gbFmt(H * 100)}%` : ''} = ${gbFmt(np, 4)} mol`);
+    steps.push(gbAns(`m(C₂H₅OH) = ${gbFmt(np, 4)} × 46 = ${gbFmt(np * 46, 2)} gam; V(CO₂) = ${gbFmt(np, 4)} × ${gbFmt(Vm)} = ${gbFmt(np * Vm, 3)} L`));
+    if (/ca\(oh\)2|nuoc voi/.test(t)) steps.push(`Nếu dẫn CO₂ vào Ca(OH)₂ dư: m(CaCO₃) = ${gbFmt(np, 4)} × 100 = ${gbFmt(np * 100, 2)} gam`);
+    return gbStep(steps, gbVmNote(Vm));
+  }
+  let np = null;
+  if (mEt) { np = mEt.v / 46; steps.push(`n(C₂H₅OH) = ${gbFmt(mEt.v)} : 46 = ${gbFmt(np, 4)} mol`); }
+  else if (vCO2) { np = vCO2.v / Vm; steps.push(`n(CO₂) = ${gbFmt(vCO2.v)} : ${gbFmt(Vm)} = ${gbFmt(np, 4)} mol`); }
+  else if (kt) { np = kt.v / 100; steps.push(`CO₂ + Ca(OH)₂ dư → CaCO₃↓ + H₂O: n(CO₂) = n(CaCO₃) = ${gbFmt(kt.v)} : 100 = ${gbFmt(np, 4)} mol`); }
+  if (np === null) return null;
+  const n = np / k / H; steps.push(`n(${tb ? 'C₆H₁₀O₅' : 'glucose'}) = ${gbFmt(np, 4)} : ${k}${H < 1 ? ` : ${gbFmt(H * 100)}%` : ''} = ${gbFmt(n, 4)} mol`);
+  steps.push(gbAns(`m(${name}) = ${gbFmt(n, 4)} × ${M} = ${gbFmt(n * M, 2)} gam`));
+  return gbStep(steps, gbVmNote(Vm));
+}
+
+/* 3. Xà phòng hóa chất béo */
+function gbChatBeo(q, t, Q) {
+  if (!/xa phong hoa|thuy phan|naoh|koh/.test(t)) return null;
+  const F = [['tristearin', 890, 'C₁₇H₃₅COO', 'stearate', 283], ['triolein', 884, 'C₁₇H₃₃COO', 'oleate', 281], ['tripalmitin', 806, 'C₁₅H₃₁COO', 'palmitate', 255], ['trilinolein', 878, 'C₁₇H₃₁COO', 'linoleate', 279]];
+  const f = F.find(x => t.includes(x[0]));
+  const koh = /koh/.test(t) && !/naoh/.test(t), B = koh ? 'KOH' : 'NaOH', MB = koh ? 56 : 40, Mc = koh ? 39 : 23, H = gbH(t);
+  if (f) {
+    const [name, M, R, an, MR] = f, Ms = MR + Mc, steps = [`(${R})₃C₃H₅ + 3${B} → 3${R}${koh ? 'K' : 'Na'} + C₃H₅(OH)₃`, `M(${name}) = ${M}; M(muối) = ${Ms}; M(glycerol) = 92`];
+    const mf = gbPick(Q, 'g', new RegExp(name)), mg = gbPick(Q, 'g', /^\s*(glycerol|glixerol|c3h5\(oh\)3)/), mx = gbPick(Q, 'g', /^\s*(xa phong|muoi)/);
+    let n;
+    if (mf) { n = mf.v / M * H; steps.push(`n(${name}) phản ứng = ${gbFmt(mf.v)} : ${M}${H < 1 ? ` × ${gbFmt(H * 100)}%` : ''} = ${gbFmt(n, 4)} mol`);
+      steps.push(gbAns(`m(muối) = 3 × ${gbFmt(n, 4)} × ${Ms} = ${gbFmt(3 * n * Ms, 2)} g; m(glycerol) = ${gbFmt(n, 4)} × 92 = ${gbFmt(n * 92, 2)} g; m(${B}) = 3 × ${gbFmt(n, 4)} × ${MB} = ${gbFmt(3 * n * MB, 2)} g`));
+      return gbStep(steps); }
+    if (mg || mx) { n = mg ? mg.v / 92 : mx.v / Ms / 3; steps.push(mg ? `n(glycerol) = ${gbFmt(mg.v)} : 92 = ${gbFmt(n, 4)} mol` : `n(muối) = ${gbFmt(mx.v)} : ${Ms} = ${gbFmt(3 * n, 4)} mol → n(chất béo) = ${gbFmt(n, 4)} mol`);
+      steps.push(gbAns(`m(${name}) cần = ${gbFmt(n, 4)} × ${M}${H < 1 ? ` : ${gbFmt(H * 100)}%` : ''} = ${gbFmt(n * M / H, 2)} gam`)); return gbStep(steps); }
+    return null;
+  }
+  if (!/chat beo|triglyceride|lipid/.test(t)) return null;
+  // Chất béo chưa rõ công thức: bảo toàn khối lượng
+  const mf = gbPick(Q, 'g', /chat beo|triglyceride/), mb = gbPick(Q, 'g', /^\s*(naoh|koh)/), nb = gbPick(Q, 'mol', /^\s*(naoh|koh)/);
+  if (!mf || !(mb || nb)) return null;
+  const n = nb ? nb.v : mb.v / MB, mbv = n * MB, ng = n / 3;
+  return gbStep([`Chất béo + 3${B} → 3 muối + C₃H₅(OH)₃, nên n(glycerol) = n(${B}) : 3`, `n(${B}) = ${nb ? gbFmt(n, 4) : `${gbFmt(mb.v)} : ${MB} = ${gbFmt(n, 4)}`} mol → n(glycerol) = ${gbFmt(ng, 4)} mol`,
+    `Bảo toàn khối lượng: m(chất béo) + m(${B}) = m(muối) + m(glycerol)`, gbAns(`m(muối) = ${gbFmt(mf.v)} + ${gbFmt(mbv, 2)} − ${gbFmt(ng * 92, 2)} = ${gbFmt(mf.v + mbv - ng * 92, 2)} gam`)], 'Giả sử phản ứng vừa đủ.');
+}
+
+/* 4. Thủy phân ester đơn chức bằng NaOH/KOH */
+const GB_ESTER = { 'methyl formate': 'HCOOCH3', 'ethyl formate': 'HCOOC2H5', 'methyl acetate': 'CH3COOCH3', 'ethyl acetate': 'CH3COOC2H5', 'propyl acetate': 'CH3COOC3H7', 'vinyl acetate': 'CH3COOCH=CH2', 'phenyl acetate': 'CH3COOC6H5', 'benzyl acetate': 'CH3COOCH2C6H5', 'methyl propionate': 'C2H5COOCH3', 'ethyl propionate': 'C2H5COOC2H5', 'methyl acrylate': 'CH2=CHCOOCH3', 'methyl methacrylate': 'CH2=C(CH3)COOCH3', 'isoamyl acetate': 'CH3COOCH2CH2CH(CH3)2' };
+function gbEster(q, t, Q) {
+  if (!/naoh|koh|xa phong hoa|thuy phan/.test(t)) return null;
+  let f = null, nm = Object.keys(GB_ESTER).find(k => t.includes(k));
+  if (nm) f = GB_ESTER[nm];
+  else { const m = q.replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).match(/\b((?:H|[A-Z][A-Za-z0-9=()]*?)COO[A-Z][A-Za-z0-9=()]*)/); if (m) f = m[1]; }
+  if (!f) return null;
+  const i = f.indexOf('COO'), R = f.slice(0, i), R2 = f.slice(i + 3), fm = s => gsFormula(s.replace(/=/g, ''));
+  if (!R2 || R2 === 'H' || /NH2|NH/.test(f)) return null; // acid / amino acid, không phải ester
+  const E = fm(f); if (!E) return null;
+  const koh = /koh/.test(t) && !/naoh/.test(t), B = koh ? 'KOH' : 'NaOH', MB = koh ? 56 : 40, Me = koh ? 'K' : 'Na';
+  const salt = (R === 'H' ? 'H' : R) + 'COO' + Me, Ms = fm(salt).M;
+  const phenyl = /^C6H5$|^C6H4/.test(R2), vinyl = R2 === 'CH=CH2';
+  const k = phenyl ? 2 : 1, prod = phenyl ? { f: R2 + 'O' + Me, M: fm(R2 + 'O' + Me).M } : vinyl ? { f: 'CH3CHO', M: 44 } : { f: R2 + 'OH', M: fm(R2.replace(/=/g, '') + 'OH').M };
+  const steps = [phenyl ? `${gbSub(f)} + 2${B} → ${gbSub(salt)} + ${gbSub(prod.f)} + H₂O (ester của phenol cần 2 ${B})` : vinyl ? `${gbSub(f)} + ${B} → ${gbSub(salt)} + CH₃CHO (gốc vinyl tạo acetaldehyde)` : `${gbSub(f)} + ${B} → ${gbSub(salt)} + ${gbSub(prod.f)}`,
+    `M(ester) = ${gbFmt(E.M)}; M(muối ${gbSub(salt)}) = ${gbFmt(Ms)}; M(${gbSub(prod.f)}) = ${gbFmt(prod.M)}`];
+  const me = gbPick(Q, 'g', nm ? new RegExp(nm.split(' ')[0]) : /ester|este/) || Q.find(x => x.u === 'g' && !/naoh|koh|muoi|chat ran|ancol|alcohol/.test(x.after.slice(0, 15)));
+  const ne = gbPick(Q, 'mol', /ester|este/) ;
+  const bm = gbPick(Q, 'g', /^\s*(naoh|koh)/), bn = gbPick(Q, 'mol', /^\s*(naoh|koh)/);
+  if (!me && !ne) return null;
+  const n = ne ? ne.v : me.v / E.M; steps.push(`n(ester) = ${ne ? gbFmt(n, 4) : `${gbFmt(me.v)} : ${gbFmt(E.M)} = ${gbFmt(n, 4)}`} mol`);
+  let nr = n, extra = '';
+  if (bm || bn) { const nB = bn ? bn.v : bm.v / MB; steps.push(`n(${B}) = ${bn ? gbFmt(nB, 4) : `${gbFmt(bm.v)} : ${MB} = ${gbFmt(nB, 4)}`} mol`);
+    if (nB < k * n) { nr = nB / k; steps.push(`${B} thiếu → n(ester) phản ứng = ${gbFmt(nr, 4)} mol`); }
+    else if (nB > k * n) { const ex = nB - k * n; extra = ex; steps.push(`${B} dư ${gbFmt(ex, 4)} mol (${gbFmt(ex * MB, 2)} g)`); } }
+  const mSalt = nr * Ms; steps.push(gbAns(`m(muối ${gbSub(salt)}) = ${gbFmt(nr, 4)} × ${gbFmt(Ms)} = ${gbFmt(mSalt, 2)} gam`));
+  if (phenyl) steps.push(`m(${gbSub(prod.f)}) = ${gbFmt(nr, 4)} × ${gbFmt(prod.M)} = ${gbFmt(nr * prod.M, 2)} gam`);
+  else steps.push(`m(${gbSub(prod.f)}) = ${gbFmt(nr, 4)} × ${gbFmt(prod.M)} = ${gbFmt(nr * prod.M, 2)} gam`);
+  if (/co can|chat ran/.test(t)) { const solid = mSalt + (phenyl ? nr * prod.M : 0) + (extra ? extra * MB : 0); steps.push(gbAns(`Cô cạn: m(chất rắn) = ${gbFmt(solid, 2)} gam${extra ? ` (gồm muối${phenyl ? ', phenolate' : ''} và ${B} dư)` : phenyl ? ' (gồm 2 muối)' : ''}`)); }
+  return gbStep(steps);
+}
+
+/* 5. Amine, amino acid tác dụng với acid/base */
+const GB_AMIN = { methylamine: ['CH3NH2', 31, 1, 0], ethylamine: ['C2H5NH2', 45, 1, 0], dimethylamine: ['(CH3)2NH', 45, 1, 0], trimethylamine: ['(CH3)3N', 59, 1, 0], propylamine: ['C3H7NH2', 59, 1, 0], aniline: ['C6H5NH2', 93, 1, 0],
+  glycine: ['H2NCH2COOH', 75, 1, 1], alanine: ['CH3CH(NH2)COOH', 89, 1, 1], valine: ['(CH3)2CHCH(NH2)COOH', 117, 1, 1], lysine: ['H2N[CH2]4CH(NH2)COOH', 146, 2, 1], 'glutamic acid': ['HOOC[CH2]2CH(NH2)COOH', 147, 1, 2] };
+function gbAmin(q, t, Q) {
+  const nm = Object.keys(GB_AMIN).find(k => t.includes(k) || (k === 'aniline' && /anilin/.test(t)) || (k === 'glutamic acid' && /glutamic/.test(t)));
+  if (!nm) return null;
+  const [f, M, nN, nC] = GB_AMIN[nm], hcl = /hcl|hydrochloric/.test(t), base = /naoh|koh/.test(t), br = /brom|br2/.test(t) && nm === 'aniline';
+  if (!hcl && !base && !br) return null;
+  const m = gbMass(Q, new RegExp(nm.split(' ')[0].slice(0, 6)), t) || (Q.find(x => x.u === 'g') ? { v: Q.find(x => x.u === 'g').v } : null), nn = gbPick(Q, 'mol', new RegExp(nm.slice(0, 6)));
+  if (!m && !nn) return null;
+  const n = nn ? nn.v : m.v / M, steps = [`${nm} (${gbSub(f)}), M = ${M}${nC ? `; có ${nN} nhóm –NH₂ và ${nC} nhóm –COOH` : ''}`, `n(${nm}) = ${nn ? gbFmt(n, 4) : `${gbFmt(m.v)} : ${M} = ${gbFmt(n, 4)}`} mol`];
+  if (br) { steps.push(`C₆H₅NH₂ + 3Br₂ → C₆H₂Br₃NH₂↓ (2,4,6-tribromoaniline, kết tủa trắng, M = 330) + 3HBr`); steps.push(gbAns(`m(kết tủa) = ${gbFmt(n, 4)} × 330 = ${gbFmt(n * 330, 2)} gam`)); return gbStep(steps); }
+  if (hcl) { if (!nN) return null; steps.push(`Mỗi nhóm –NH₂ nhận 1 HCl: n(HCl) = ${nN} × ${gbFmt(n, 4)} = ${gbFmt(nN * n, 4)} mol`);
+    steps.push(gbAns(`m(muối) = m(${nm}) + m(HCl) = ${gbFmt(n * M, 2)} + ${gbFmt(nN * n * 36.5, 2)} = ${gbFmt(n * M + nN * n * 36.5, 2)} gam`)); return gbStep(steps); }
+  if (!nC) return gbStep([`${nm} là amine, chỉ có tính base nên <b>không phản ứng với ${/koh/.test(t) ? 'KOH' : 'NaOH'}</b>.`]);
+  const koh = /koh/.test(t) && !/naoh/.test(t), d = koh ? 38 : 22;
+  steps.push(`Mỗi nhóm –COOH phản ứng với 1 ${koh ? 'KOH' : 'NaOH'}: n = ${nC} × ${gbFmt(n, 4)} = ${gbFmt(nC * n, 4)} mol (khối lượng tăng ${d} g/mol: H thay bằng ${koh ? 'K' : 'Na'})`);
+  steps.push(gbAns(`m(muối) = ${gbFmt(n * M, 2)} + ${d} × ${gbFmt(nC * n, 4)} = ${gbFmt(n * M + d * nC * n, 2)} gam`));
+  return gbStep(steps);
+}
+
+/* 6. Kim loại tác dụng với HCl / H2SO4 loãng → H2 */
+const GB_KL = { Li: ['lithium', 7, 1], Na: ['sodium', 23, 1], K: ['potassium', 39, 1], Mg: ['magnesium', 24, 2], Ca: ['calcium', 40, 2], Ba: ['barium', 137, 2], Zn: ['zinc', 65, 2], Fe: ['iron', 56, 2], Al: ['aluminium', 27, 3], Cu: ['copper', 64, 0], Ag: ['silver', 108, 0], Au: ['gold', 197, 0] };
+function gbKimLoai(q, t, Q) {
+  const ac = /hcl|h2so4|acid/.test(t); if (!ac || /dien phan|ester|glucose/.test(t)) return null;
+  const hits = Object.entries(GB_KL).filter(([s, [vn]]) => new RegExp(`\\b${s}\\b`).test(q) || t.includes(vn) || (s === 'Al' && /nhom\b/.test(t)) || (s === 'Fe' && /\bsat\b/.test(t)) || (s === 'Zn' && /\bkem\b/.test(t)));
+  if (hits.length !== 1) return hits.length > 1 && /hon hop/.test(t) ? gbStep(['Bài hỗn hợp nhiều kim loại cần lập hệ phương trình theo 2 dữ kiện (khối lượng hỗn hợp và số mol H₂). Gia sư tự động chưa giải dạng này: hãy bấm “Hỏi AI giải chi tiết”.']) : null;
+  const [sym, [vn, M, z]] = hits[0], h2so4 = /h2so4/.test(t), Vm = gbVm(t);
+  if (!z) return gbStep([`${sym} đứng sau H trong dãy hoạt động hóa học nên <b>không phản ứng</b> với HCl hay H₂SO₄ loãng (không tạo H₂).`]);
+  const eq = { 1: `2${sym} + 2HCl → 2${sym}Cl + H₂`, 2: `${sym} + 2HCl → ${sym}Cl₂ + H₂`, 3: `2Al + 6HCl → 2AlCl₃ + 3H₂` }[z];
+  const steps = [h2so4 ? `Với H₂SO₄ loãng: mỗi mol ${sym} nhường ${z} electron, n(H₂) = ${z}/2 × n(${sym})${sym === 'Fe' ? ' (Fe tạo muối iron(II))' : ''}` : `${eq}${sym === 'Fe' ? ' (Fe tạo muối iron(II))' : ''}`];
+  const m = gbPick(Q, 'g', new RegExp(`^\\s*(${sym.toLowerCase()}\\b|${vn})`)) || gbPick(Q, 'g', new RegExp(`(${sym.toLowerCase()}|${vn})\\s*$`)), V = gbPick(Q, 'l', /^\s*(khi\s*)?h2/) || Q.find(x => x.u === 'l');
+  const anion = h2so4 ? 96 : 71, an = h2so4 ? 'SO₄²⁻ (96)' : '2Cl⁻ (71)';
+  if (m) { const n = m.v / M, nH = n * z / 2; steps.push(`n(${sym}) = ${gbFmt(m.v)} : ${M} = ${gbFmt(n, 4)} mol → n(H₂) = ${gbFmt(nH, 4)} mol`);
+    steps.push(gbAns(`V(H₂) = ${gbFmt(nH, 4)} × ${gbFmt(Vm)} = ${gbFmt(nH * Vm, 3)} L`)); steps.push(`m(muối) = m(kim loại) + m(gốc acid) = ${gbFmt(m.v)} + ${gbFmt(nH, 4)} × ${anion} = ${gbFmt(m.v + nH * anion, 2)} gam (mỗi mol H₂ ứng với ${an})`);
+    return gbStep(steps, gbVmNote(Vm)); }
+  if (V) { const nH = V.v / Vm, n = nH * 2 / z; steps.push(`n(H₂) = ${gbFmt(V.v)} : ${gbFmt(Vm)} = ${gbFmt(nH, 4)} mol → n(${sym}) = ${gbFmt(n, 4)} mol`);
+    steps.push(gbAns(`m(${sym}) = ${gbFmt(n, 4)} × ${M} = ${gbFmt(n * M, 2)} gam`)); return gbStep(steps, gbVmNote(Vm)); }
+  return null;
+}
+
+/* 7. Điện phân – định luật Faraday */
+function gbDienPhan(q, t, Q) {
+  if (!/dien phan/.test(t)) return null;
+  const I = Q.find(x => x.u === 'a'), ts = Q.filter(x => x.u === 's'), tt = ts.length ? { v: ts.reduce((a, x) => a + x.v, 0) } : null; if (!I || !tt) return null;
+  const salts = [[/cuso4/, 'Cu', 64, 2, 'O₂'], [/cu\(no3\)2/, 'Cu', 64, 2, 'O₂'], [/cucl2/, 'Cu', 64, 2, 'Cl₂'], [/agno3/, 'Ag', 108, 1, 'O₂'], [/nacl/, 'H₂', 2, 2, 'Cl₂']];
+  const s = salts.find(x => x[0].test(t)); if (!s) return null;
+  const [, X, M, z, gas] = s, ne = I.v * tt.v / GB_F, Vm = gbVm(t);
+  const steps = [`n(e) = I·t / F = ${gbFmt(I.v)} × ${gbFmt(tt.v)} : 96485 = ${gbFmt(ne, 4)} mol (t đổi ra giây)`];
+  if (X === 'H₂') steps.push(`Dung dịch NaCl (có màng ngăn): catot 2H₂O + 2e → H₂ + 2OH⁻; anot 2Cl⁻ → Cl₂ + 2e`, gbAns(`n(H₂) = n(Cl₂) = ${gbFmt(ne / 2, 4)} mol → mỗi khí ${gbFmt(ne / 2 * Vm, 3)} L`));
+  else { const nX = ne / z; steps.push(`Catot: ${X}${z === 2 ? '²⁺ + 2e' : '⁺ + 1e'} → ${X}`, gbAns(`m(${X}) = ${gbFmt(ne, 4)} : ${z} × ${M} = ${gbFmt(nX * M, 3)} gam`));
+    const ng = gas === 'Cl₂' ? ne / 2 : ne / 4; steps.push(`Anot: ${gas === 'Cl₂' ? '2Cl⁻ → Cl₂ + 2e' : '2H₂O → O₂ + 4H⁺ + 4e'} → n(${gas}) = ${gbFmt(ng, 4)} mol, V = ${gbFmt(ng * Vm, 3)} L`); }
+  return gbStep(steps, `Giả sử muối còn đủ trong suốt thời gian điện phân. ${gbVmNote(Vm)}.`);
+}
+
+function gbSolve(q) {
+  const t = gbNorm(q), Q = gbQty(q);
+  if (!Q.length) return null;
+  for (const f of [gbTrangBac, gbLenMen, gbDienPhan, gbChatBeo, gbAmin, gbEster, gbKimLoai]) { try { const r = f(q, t, Q); if (r) return r; } catch (e) { } }
+  return null;
+}
+
+function gsAsk(q){q=q.trim();if(!q)return;const a=gsAnswer(q);const sol=gbSolve(q);if(sol){a.html=sol+(a.k?`<details class="gb-kt"><summary>Kiến thức liên quan: ${gsSub(a.k[2])}</summary>${a.html}</details>`:'');a.rel=a.rel||[]}GS.msgs.push({me:1,q},{a,q});GS.msgs=GS.msgs.slice(-30);
   const log=$('#gsLog');if(!log)return;log.innerHTML=GS.msgs.map(gsMsgHtml).join('');const last=log.lastElementChild;last.scrollIntoView({behavior:'smooth',block:'start'})}
 $('#view').addEventListener('submit',e=>{if(e.target.id!=='gsForm')return;e.preventDefault();const i=$('#gsQ');gsAsk(i.value);i.value=''});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(b)gsAsk(b.dataset.gs)});
