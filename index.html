@@ -359,7 +359,8 @@ button.l3d-tag{pointer-events:auto;cursor:pointer}
 .l3d-temp{right:10px;top:10px;font-family:var(--f-mono);font-weight:700;font-variant-numeric:tabular-nums}
 .l3d-cap{left:10px;bottom:10px;font-size:13.5px;font-weight:600;max-width:calc(100% - 330px)}
 
-@media (max-width:520px){.l3d{aspect-ratio:3/4}.l3d-guide{max-width:calc(100% - 20px);top:44px}.l3d-guide small{display:none}.l3d-cap{max-width:calc(100% - 20px);bottom:48px}}
+.l3d-snd{position:absolute;right:10px;top:48px;z-index:3;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);background:rgba(10,16,20,.62);color:#eef3f5;border-radius:50%;padding:0;cursor:pointer}.l3d-snd .off{display:none}.l3d-snd[aria-pressed="false"] .on{display:none}.l3d-snd[aria-pressed="false"] .off{display:inline}.l3d-snd[aria-pressed="false"]{opacity:.7}
+@media (max-width:520px){.l3d{aspect-ratio:3/4}.l3d-snd{top:8px;right:auto;left:10px;width:30px;height:30px}.l3d-guide{max-width:calc(100% - 20px);top:44px}.l3d-guide small{display:none}.l3d-cap{max-width:calc(100% - 20px);bottom:48px}}
 .lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
 .lab>*{min-width:0}
@@ -824,7 +825,7 @@ function viewLab(){
   <div class="page-h"><h1>Phòng lab 3D: phản ứng tráng gương</h1><p>Glucose khử ion bạc trong thuốc thử Tollens thành kim loại bạc bám lên thành ống nghiệm. Làm lần lượt 4 bước bên dưới, hoặc bấm “Làm mẫu” để xem cả quá trình. Đồng hồ thí nghiệm chạy nhanh gấp 12 lần nên vài phút ngâm nước nóng chỉ mất chừng 15 giây.</p></div>
   <div class="lab">
     <div class="box stage">
-      <div class="l3d" id="l3d"><div class="l3d-load" id="l3dLoad">Đang tải phòng thí nghiệm 3D…</div><div class="l3d-guide"><b class="g3s"></b> <span class="g3t"></span><small>Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · bấm vào dụng cụ để thao tác</small></div><div class="l3d-temp" id="lTemp3"></div><div class="l3d-cap" id="lCap3"></div><div class="l3d-btns"><button type="button" data-ui="tags" aria-pressed="true">Nhãn</button><button type="button" data-ui="pip" aria-pressed="true">Ô phóng to</button><button class="l3d-focus" id="lFocus" type="button" aria-pressed="false">Nhìn cận ống nghiệm</button></div></div>
+      <div class="l3d" id="l3d"><div class="l3d-load" id="l3dLoad">Đang tải phòng thí nghiệm 3D…</div><div class="l3d-guide"><b class="g3s"></b> <span class="g3t"></span><small>Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · bấm vào dụng cụ để thao tác</small></div><div class="l3d-temp" id="lTemp3"></div><div class="l3d-cap" id="lCap3"></div><button class="l3d-snd" type="button" data-snd aria-pressed="${SFX.on}" aria-label="Âm thanh thí nghiệm" title="Bật/tắt âm thanh"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="l3d-btns"><button type="button" data-ui="tags" aria-pressed="true">Nhãn</button><button type="button" data-ui="pip" aria-pressed="true">Ô phóng to</button><button class="l3d-focus" id="lFocus" type="button" aria-pressed="false">Nhìn cận ống nghiệm</button></div></div>
       <div class="stage-low"><figure class="zoom"><canvas aria-label="Hình phóng to ống nghiệm"></canvas><figcaption>Phóng to: ống nghiệm</figcaption></figure><div class="stage-ctl">
       <div class="tools">
         <button class="tool" data-lab="ag" type="button"><b>AgNO₃ 1%</b><span>Cho 1 mL vào ống nghiệm</span></button>
@@ -873,7 +874,7 @@ const LABQ=[
  ['Thủy phân hoàn toàn 34,2 gam saccharose rồi cho toàn bộ sản phẩm tráng bạc. Khối lượng Ag tối đa là',['21,6 gam','43,2 gam','10,8 gam','32,4 gam'],1,'0,1 mol saccharose → 0,1 mol glucose + 0,1 mol fructose → 0,4 mol Ag → 43,2 gam.'],
  ['Trong phòng lab, 1 mL dung dịch AgNO₃ 1% (D ≈ 1 g/mL) chứa bao nhiêu mmol Ag⁺?',['0,0589 mmol','0,589 mmol','5,89 mmol','0,0294 mmol'],0,'m(AgNO₃) = 10 mg → n = 10 / 169,87 = 0,0589 mmol. Vì vậy chỉ cần khoảng 2 giọt NH₃ 5% là kết tủa tan hết.']];
 
-function labAct(a){
+function labAct(a){sfxAct(a);
   const L=LAB;
   if(a==='reset'){labReset();$('#lSugar').value='glucose'}
   else if(a==='ag'){
@@ -979,6 +980,45 @@ let lib3dP=null;
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const libs3d=()=>lib3dP||(lib3dP=LIB3D.reduce((p,u)=>p.then(()=>loadScript(u)),Promise.resolve()).catch(e=>{lib3dP=null;throw e}));
 const FAIL3D='Không mở được phòng thí nghiệm 3D. Kiểm tra kết nối mạng rồi tải lại trang; nếu vẫn lỗi, hãy dùng Chrome, Edge hoặc Firefox bản mới và bật tăng tốc đồ họa.';
+/* ---------- ÂM THANH PHÒNG LAB: tổng hợp bằng Web Audio, không cần tải tệp âm thanh ---------- */
+const SFX=(()=>{let ctx=null,out=null,nb=null,on=true;const L={},lv={fizz:0,flame:0,crackle:0,hiss:0},acc={fizz:0,crackle:0};
+  try{on=localStorage.getItem('lab-sound')!=='0'}catch(e){}
+  function ac(){if(!on)return null;if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{ctx=new A()}catch(e){return null}
+      out=ctx.createGain();out.gain.value=0.55;const cp=ctx.createDynamicsCompressor();out.connect(cp);cp.connect(ctx.destination);
+      nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    if(ctx.state==='suspended')ctx.resume();return ctx}
+  const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+dec)};
+  function tone(f0,f1,dur,peak,type='sine',delay=0){const c=ac();if(!c)return;const t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);env(g,t,0.004,peak,dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+0.05)}
+  function noise(type,f0,f1,dur,peak,delay=0,q=1){const c=ac();if(!c)return;const t=c.currentTime+delay,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;s.loop=true;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f0,t);fl.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
+    env(g,t,Math.min(0.08,dur*0.2),peak,dur);s.connect(fl);fl.connect(g);g.connect(out);s.start(t,Math.random()*1.5);s.stop(t+dur+0.1)}
+  function loop(k,type,f,q,gain){const c=ac();if(!c)return null;if(L[k])return L[k];const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;s.loop=true;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.value=0;
+    s.connect(fl);fl.connect(g);g.connect(out);s.start();return L[k]={g,fl,max:gain}}
+  const api={get on(){return on},
+    drip(n=1){for(let i=0;i<n;i++){const d=i*0.22+Math.random()*0.04;tone(1250+Math.random()*300,420,0.09,0.22,'sine',d);noise('bandpass',2600,1800,0.05,0.05,d,3)}},
+    pour(){noise('bandpass',700,1100,0.9,0.16,0,1.4);for(let i=0;i<5;i++)tone(380+Math.random()*160,240,0.07,0.05,'sine',0.1+i*0.15+Math.random()*0.05)},
+    clink(){tone(2350,2300,0.45,0.08,'sine');tone(3720,3650,0.3,0.04,'sine',0.005)},
+    click(){tone(1700,1200,0.03,0.05,'triangle')},
+    ignite(){noise('lowpass',220,2400,0.55,0.25);tone(140,60,0.4,0.08,'sine')},
+    boom(k=1){noise('lowpass',900,90,1.6,0.6*k);tone(95,38,1.1,0.5*k,'sine');noise('highpass',3000,5000,0.35,0.12*k,0.02)},
+    level(k,v){lv[k]=Math.max(0,Math.min(1,v||0))},
+    tick(dt){if(!on||!ctx)return;const t=ctx.currentTime;
+      [['flame','lowpass',420,0.7,0.18],['hiss','bandpass',2300,0.8,0.08],['fizz','highpass',3800,0.7,0.035]].forEach(([k,ty,f,q,g])=>{const v=lv[k];if(v<0.01&&!L[k])return;const l=loop(k,ty,f,q,g);if(!l)return;
+        const flick=k==='flame'?0.75+Math.random()*0.5:1;l.g.gain.setTargetAtTime(v*g*flick,t,0.08)});
+      /* tiếng bọt khí lách tách và tia lửa nổ lốp bốp: các tiếng gõ ngắn, ngẫu nhiên */
+      acc.fizz+=lv.fizz*dt*26;while(acc.fizz>=1){acc.fizz-=1;if(Math.random()<0.8)tone(900+Math.random()*1800,500,0.025,0.03+lv.fizz*0.03,'sine',Math.random()*0.05)}
+      acc.crackle+=lv.crackle*dt*40;while(acc.crackle>=1){acc.crackle-=1;noise('highpass',2500+Math.random()*3000,4000,0.02,0.1+lv.crackle*0.12,Math.random()*0.03,0.7)}},
+    unlock(){ac()},
+    quiet(){for(const k in lv)lv[k]=0;if(ctx)for(const k in L)L[k].g.gain.setTargetAtTime(0,ctx.currentTime,0.05)},
+    toggle(){on=!on;try{localStorage.setItem('lab-sound',on?'1':'0')}catch(e){}if(!on)api.quiet();else{ac();api.click()}return on}};
+  return api})();
+/* trình duyệt chỉ cho phát âm thanh sau khi người dùng chạm vào trang: mở khóa ngay lần chạm đầu trong phòng lab */
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('.lab, .l3d, .lab-panel'))SFX.unlock()},{passive:true,capture:true}));
+/* tiếng tương ứng với một thao tác: nhỏ giọt, rót, châm lửa hoặc chạm dụng cụ */
+function sfxAct(a,s){if(!SFX.on)return;
+  if(s){if(s.fx&&s.fx[0]==='drop')SFX.drip(3);else if(s.lamp===true||/fire|lamp|burn|dot|ignite|light/.test(s.key))SFX.ignite();else if(s.to&&s.to.some(([,p])=>p.v!=null))SFX.pour();else SFX.clink();return}
+  if(/^(reset|demo)$/.test(a))SFX.click();else if(/^(lamp|fire|burn)$/.test(a))SFX.ignite();else if(/^(heat|bath|cool|shake|stir|mix|swirl|power|elec|check|sniff|open|record|gas|litmus)$/.test(a))SFX.clink();else if(/^(fill|fat|nacl|water|etoh|acoh|fe|acid|sugar)$/.test(a))SFX.pour();else SFX.drip(2)}
+/* rung nhẹ khung 3D khi có tiếng nổ */
+function shake3d(el,k=1){if(!el||!el.animate)return;el.animate([{transform:'translate(0,0)'},{transform:`translate(${4*k}px,${-3*k}px)`},{transform:`translate(${-4*k}px,${2*k}px)`},{transform:`translate(${3*k}px,${3*k}px)`},{transform:'translate(0,0)'}],{duration:380,easing:'ease-out'})}
 /* khởi tạo cảnh 3D cho một phòng lab: name = tên biến toàn cục, make = hàm dựng cảnh, route = hash của trang */
 function scene3dInit(name,make,route){
   if(!document.getElementById('l3d'))return;
@@ -1062,7 +1102,7 @@ function lab3dBase(camPos,tgt){
   function showZoom(){if(!ui.zoomFig)return;ui.zoomFig.hidden=!ui.pip;ui.zoomFig.parentElement.classList.toggle('nozoom',!ui.pip)}
   function updateUI(){const el=ui.root;if(!el)return;const w=el.clientWidth,h=el.clientHeight;
     for(const t of ui.tags){const txt=typeof t.text==='function'?t.text():t.text;if(txt!==t.txt){t.el.textContent=txt;t.txt=txt}
-      t.obj.getWorldPosition(tmp).add(t.off).project(cam);const vis=tmp.z<1&&(ui.show||t.key===ui.next)&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;
+      t.obj.getWorldPosition(tmp).add(t.off).project(cam);const vis=tmp.z<1&&t.obj.visible&&(ui.show||t.key===ui.next)&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;
       t.el.hidden=!vis;if(vis)t.el.style.transform=`translate(${((tmp.x+1)/2*w).toFixed(1)}px,${((1-tmp.y)/2*h).toFixed(1)}px) translate(-50%,-100%)`;
       t.el.classList.toggle('next',!!t.key&&t.key===ui.next);t.el.classList.toggle('hot',!!t.key&&t.key===ui.hover)}}
   function render3(){const el=ui.root;if(!el)return;const w=el.clientWidth,h=el.clientHeight;
@@ -1341,7 +1381,7 @@ function viewTitr(){
   <div class="page-h"><h1>Phòng lab 3D: chuẩn độ Fe²⁺ bằng KMnO₄</h1><p>Xác định nồng độ dung dịch FeSO₄ bằng dung dịch chuẩn KMnO₄ 0,02 M trong môi trường H₂SO₄. KMnO₄ vừa là chất oxi hóa vừa là chất chỉ thị: điểm cuối là lúc dung dịch có màu hồng nhạt bền. Mỗi lần làm lại, mẫu FeSO₄ có nồng độ khác nhau.</p></div>
   <div class="lab">
     <div class="box stage">
-      <div class="l3d" id="l3d"><div class="l3d-load" id="l3dLoad">Đang tải phòng thí nghiệm 3D…</div><div class="l3d-guide"><b class="g3s"></b> <span class="g3t"></span><small>Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · bấm vào dụng cụ để thao tác</small></div><div class="l3d-temp" id="tRead3"></div><div class="l3d-cap" id="tCap3"></div><div class="l3d-btns"><button type="button" data-ui="tags" aria-pressed="true">Nhãn</button><button type="button" data-ui="pip" aria-pressed="true">Ô phóng to</button><button class="l3d-focus" id="tFocus" type="button" aria-pressed="false">Nhìn cận vạch buret</button></div></div>
+      <div class="l3d" id="l3d"><div class="l3d-load" id="l3dLoad">Đang tải phòng thí nghiệm 3D…</div><div class="l3d-guide"><b class="g3s"></b> <span class="g3t"></span><small>Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · bấm vào dụng cụ để thao tác</small></div><div class="l3d-temp" id="tRead3"></div><div class="l3d-cap" id="tCap3"></div><button class="l3d-snd" type="button" data-snd aria-pressed="${SFX.on}" aria-label="Âm thanh thí nghiệm" title="Bật/tắt âm thanh"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="l3d-btns"><button type="button" data-ui="tags" aria-pressed="true">Nhãn</button><button type="button" data-ui="pip" aria-pressed="true">Ô phóng to</button><button class="l3d-focus" id="tFocus" type="button" aria-pressed="false">Nhìn cận vạch buret</button></div></div>
       <div class="stage-low"><figure class="zoom"><canvas aria-label="Hình phóng to bình tam giác"></canvas><figcaption>Phóng to: bình tam giác</figcaption></figure><div class="stage-ctl">
       <div class="tools">
         <button class="tool" data-tit="fill" type="button"><b>KMnO₄ 0,02 M</b><span>Tráng, nạp buret, chỉnh về 0,00</span></button>
@@ -1393,7 +1433,7 @@ const TITQ=[
  ['Những giọt KMnO₄ đầu tiên mất màu chậm, các giọt sau mất màu nhanh vì',['dung dịch nóng dần lên','ion Mn²⁺ sinh ra xúc tác cho phản ứng','H₂SO₄ bị tiêu hao','Fe³⁺ làm chậm phản ứng'],1,'Đây là phản ứng tự xúc tác.'],
  ['Dụng cụ dùng để chứa dung dịch chuẩn KMnO₄ và đo thể tích đã dùng là',['bình tam giác','pipet','buret','ống đong'],2,'Buret có khóa và vạch chia 0,1 mL; pipet dùng để lấy chính xác thể tích mẫu.']];
 
-function titAct(a){
+function titAct(a){if(a!=='drop')sfxAct(a);else SFX.drip(1);
   const L=TIT;
   if(a==='reset'){titStopDemo();titReset();window.titr3d&&titr3d.reset()}
   else if(a==='fill'){
@@ -1656,7 +1696,7 @@ function glView(d){
   return `<section>${labTabs(d.route)}<div class="crumbs"><a href="#">Trang chủ</a>›<a href="#${d.ch[0]}">${d.ch[1]}</a>›<span>Phòng lab ảo</span></div>
   <div class="page-h"><h1>${d.title}</h1><p>${d.intro}</p></div>
   <div class="lab"><div class="box stage">
-    <div class="l3d" id="l3d"><div class="l3d-load" id="l3dLoad">Đang tải phòng thí nghiệm 3D…</div><div class="l3d-guide"><b class="g3s"></b> <span class="g3t"></span><small>Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · bấm vào dụng cụ để thao tác</small></div><div class="l3d-temp" id="gTemp3"></div><div class="l3d-cap" id="gCap3"></div><div class="l3d-btns"><button type="button" data-ui="tags" aria-pressed="true">Nhãn</button><button type="button" data-ui="pip" aria-pressed="true">Ô phóng to</button><button class="l3d-focus" id="gFocus" type="button" aria-pressed="false">${d.focusLabel}</button></div></div>
+    <div class="l3d" id="l3d"><div class="l3d-load" id="l3dLoad">Đang tải phòng thí nghiệm 3D…</div><div class="l3d-guide"><b class="g3s"></b> <span class="g3t"></span><small>Kéo để xoay · cuộn hoặc chụm 2 ngón để phóng to · bấm vào dụng cụ để thao tác</small></div><div class="l3d-temp" id="gTemp3"></div><div class="l3d-cap" id="gCap3"></div><button class="l3d-snd" type="button" data-snd aria-pressed="${SFX.on}" aria-label="Âm thanh thí nghiệm" title="Bật/tắt âm thanh"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="l3d-btns"><button type="button" data-ui="tags" aria-pressed="true">Nhãn</button><button type="button" data-ui="pip" aria-pressed="true">Ô phóng to</button><button class="l3d-focus" id="gFocus" type="button" aria-pressed="false">${d.focusLabel}</button></div></div>
     <div class="stage-low"><figure class="zoom"><canvas aria-label="Hình phóng to ${d.zoomCap}"></canvas><figcaption>Phóng to: ${d.zoomCap}</figcaption></figure><div class="stage-ctl">
       <div class="tools">${d.tools.map(t=>`<button class="tool" data-gl="${t[0]}" type="button" id="gt-${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></button>`).join('')}</div>
       <div class="lab-row">${d.rowHtml||''}<button class="btn ghost" data-gl="demo" type="button">Làm mẫu</button><button class="btn ghost" data-gl="reset" type="button">Làm lại</button></div>
@@ -1685,7 +1725,7 @@ function glUpdate(d){
   if(d.calc){const c=$('#gCalc'),h=d.calc().map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('');if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
   guide3(d.next(),d.steps.length,gl3(d));
 }
-function glAct(d,a){if(a==='reset'){glStopDemo(d);d.reset()}else if(a==='demo')glDemo(d);else d.act(a);glUpdate(d)}
+function glAct(d,a){if(!d.sp)sfxAct(a);if(a==='reset'){glStopDemo(d);d.reset()}else if(a==='demo')glDemo(d);else d.act(a);glUpdate(d)}
 function glDemo(d){glStopDemo(d);d.reset();d.demoPrep&&d.demoPrep();
   d.S.demo=setInterval(()=>{if(location.hash!=='#'+d.route){glStopDemo(d);return}const a=d.demoNext(d.st);if(a==='end'){glStopDemo(d);return}if(a)d.act(a);glUpdate(d)},550)}
 function glStopDemo(d){clearInterval(d.S.demo);d.S.demo=null}
@@ -1698,7 +1738,7 @@ function make3dGeneric(d){
   const impl=d.build(B,d);B.ui.aim=impl.aim;
   const st={raf:0,last:0,el:null,focus:false};
   function frame(now){st.raf=requestAnimationFrame(frame);const dt=Math.min(0.12,(now-(st.last||now))/1000);st.last=now;
-    impl.frame(dt,now);
+    impl.frame(dt,now);if(d.sound){d.sound(d.st);SFX.tick(dt)}
     if(st.focus){const tg=impl.focusTarget(),dd=tg.clone().sub(ctl.target).multiplyScalar(1-Math.exp(-dt*5));ctl.target.add(dd);cam.position.add(dd)}
     ctl.update();B.updateUI();B.render3()}
   const ro=new ResizeObserver(()=>{const el=st.el;if(!el)return;const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fitCam(cam,ctl,w/h)});
@@ -1739,6 +1779,7 @@ const ES=glDef({
     ['Trộn 1 mol CH₃COOH với 1 mol C₂H₅OH, hằng số cân bằng K = 4. Số mol ester lúc cân bằng là',['0,500 mol','0,667 mol','0,800 mol','0,333 mol'],1,'x² / (1 − x)² = 4 → x / (1 − x) = 2 → x = 2/3 ≈ 0,667 mol.'],
     ['Trong phòng lab: 1 mL ethanol (D = 0,789 g/mL) và 1 mL acetic acid (D = 1,049 g/mL). Khối lượng ester tối đa nếu hiệu suất 100% là khoảng',['1,51 gam','1,54 gam','0,88 gam','2,00 gam'],0,'n(C₂H₅OH) = 0,789/46 = 17,15 mmol < n(CH₃COOH) = 17,48 mmol → m = 17,15 × 88 ≈ 1 509 mg ≈ 1,51 gam.'],
     ['Thủy phân ethyl acetate trong dung dịch NaOH đun nóng, thu được',['CH₃COOH và C₂H₅OH','CH₃COONa và C₂H₅OH','HCOONa và C₃H₇OH','CH₃COONa và CH₃OH'],1,'CH₃COOC₂H₅ + NaOH →(t°) CH₃COONa + C₂H₅OH; phản ứng một chiều (phản ứng xà phòng hóa).']],
+  sound(S){SFX.level('fizz',S.loc==='hot'&&S.etoh&&S.acoh?0.18:0)},
   reset(){this.st=Object.assign(glBase(),{etoh:0,acoh:0,h2so4:0,mixed:false,schl:0,temp:25,loc:'rack',heat:0,cooled:false,ester:0,cond:0,nacl:0,sep:0,sniffed:false})},
   act(a){const S=this.st,say=(...x)=>glSay(this,...x),fx=(n,c)=>glFx(this,n,c),empty=!(S.etoh||S.acoh);
     if(a==='etoh'){if(S.etoh)say('etoh2','Đã có đủ 1 mL ethanol.','warn');else{S.etoh=1;fx('drop',0xeef3f5);say('etoh','Cho 1 mL ethanol vào ống nghiệm khô: chất lỏng trong suốt, không màu, mùi rượu.','','Ống nghiệm phải khô: nước làm cân bằng chuyển dịch theo chiều thủy phân ester.')}}
@@ -1900,6 +1941,7 @@ const XP=glDef({
     ['Trong phòng lab: 2 gam mỡ (M ≈ 860) cần bao nhiêu mmol NaOH để xà phòng hóa hoàn toàn?',['2,33 mmol','6,98 mmol','13,95 mmol','57,2 mmol'],1,'n(chất béo) = 2 / 860 = 2,33 mmol → n(NaOH) = 3 × 2,33 = 6,98 mmol (4 mL NaOH 40% có 57,2 mmol, dư nhiều).'],
     ['Chỉ số xà phòng hóa của chất béo là',['số gam NaOH cần cho 100 gam chất béo','số mg KOH cần để xà phòng hóa hoàn toàn 1 gam chất béo','số mol glycerol tạo thành từ 1 mol chất béo','số gam xà phòng thu được từ 1 gam chất béo'],1,'Với chất béo M ≈ 860: chỉ số xà phòng hóa = 3 × 56 × 1000 / 860 ≈ 195.'],
     ['Xà phòng hóa hoàn toàn m gam chất béo cần 0,06 mol NaOH, thu được 18,36 gam muối. Giá trị m là',['17,80 gam','18,24 gam','16,68 gam','17,24 gam'],0,'n(glycerol) = 0,02 mol. Bảo toàn khối lượng: m = 18,36 + 0,02 × 92 − 0,06 × 40 = 17,80 gam.']],
+  sound(S){SFX.level('flame',S.lamp?0.55:0);SFX.level('fizz',S.lamp&&S.temp>95?0.35:0)},
   reset(){this.st=Object.assign(glBase(),{fat:0,type:'mo',naoh:0,aq:0,lamp:false,temp:25,stir:false,unstir:0,melt:0,prog:0,char:0,boil:0,checked:false,checkOk:false,nacl:0,sep:0,foamed:false,water:0})},
   demoPrep(){const s=$('#gFat');if(s)s.value='mo'},
   act(a){const S=this.st,say=(...x)=>glSay(this,...x),fx=(n,c)=>glFx(this,n,c),F=FATS[S.type];
@@ -2161,6 +2203,7 @@ const DP=glDef({
     ['Đưa giấy quỳ tím ẩm lại gần cực dương khi đang sinh Cl₂, hiện tượng là',['quỳ hóa xanh','quỳ hóa đỏ rồi mất màu','quỳ không đổi màu','quỳ hóa vàng'],1,'Cl₂ + H₂O ⇌ HCl + HClO; HCl làm quỳ đỏ, HClO có tính tẩy màu.'],
     ['Điện phân dung dịch CuSO₄ (điện cực trơ) với I = 5 A đến khi khối lượng dung dịch giảm 8 gam (chỉ có Cu và O₂ thoát ra). Thời gian điện phân là',['3 860 s','1 930 s','7 720 s','965 s'],0,'2CuSO₄ + 2H₂O → 2Cu + O₂ + 2H₂SO₄: giảm 2×64 + 32 = 160 g ứng với 4 mol e → 8 g ứng với 0,2 mol e → t = 0,2 × 96 500 / 5 = 3 860 s.'],
     ['Trong thí nghiệm mẫu A, ion nào không bị điện phân trong suốt quá trình?',['Cu²⁺ và Cl⁻','Na⁺ và SO₄²⁻','H⁺ và OH⁻','Cu²⁺ và SO₄²⁻'],1,'Na⁺ có tính oxi hóa yếu hơn H₂O; SO₄²⁻ có tính khử yếu hơn H₂O nên nước bị điện phân thay chúng.']],
+  sound(S){SFX.level('fizz',S.power&&S.elec&&S.filled?0.4:0)},
   reset(){const sm=DP_SAMPLES[($('#gSample')||{}).value||'A'];this.st=Object.assign(glBase(),{sample:($('#gSample')||{}).value||'A',cu:sm.cu,cl:sm.cl,I:+(($('#gI')||{}).value||2),filled:false,elec:false,power:false,t:0,ne:0,gasTested:false,litmusEnd:false,litmus:null,gasRes:null})},
   demoPrep(){},
   act(a){const S=this.st,say=(...x)=>glSay(this,...x),fx=(n,c)=>glFx(this,n,c);
@@ -2322,7 +2365,7 @@ const EXAMS=[{
    ['Cho các chất: glucose, cellulose, saccharose, tinh bột. Số chất bị thuỷ phân trong môi trường acid là',['2','4','3','1'],2,'c2','Bị thủy phân: cellulose, saccharose, tinh bột. Glucose là monosaccharide nên không bị thủy phân.'],
    ['Ethylamine có công thức là',['C₆H₅NH₂','CH₃NH₂','(CH₃)₂NH','C₂H₅NH₂'],3,'c3','Ethylamine: C₂H₅NH₂. C₆H₅NH₂ là aniline, CH₃NH₂ là methylamine, (CH₃)₂NH là dimethylamine.']],
   II:[
-   {q:'Cellulose có cấu tạo gồm các mắt xích glucose liên kết với nhau (hình cấu tạo có trong đề gốc).',topic:'c2',items:[
+   {q:'Cellulose là polymer thiên nhiên có trong bông, gỗ, mùn cưa…, phân tử gồm nhiều mắt xích glucose liên kết với nhau tạo thành mạch dài, không phân nhánh.',topic:'c2',items:[
      ['Cellulose phản ứng với dung dịch iodine tạo màu xanh tím.',false,'Phản ứng tạo màu xanh tím với iodine là phản ứng đặc trưng của tinh bột.'],
      ['Cellulose thuộc loại polysaccharide.',true,''],
      ['Các đơn vị monosaccharide trong cellulose liên kết với nhau bằng liên kết α-1,4-glycoside.',false,'Cellulose có liên kết β-1,4-glycoside.'],
@@ -2337,7 +2380,7 @@ const EXAMS=[{
      ['Ở tất cả các nhiệt độ, khối lượng bông của mẫu đối chứng không thay đổi cho thấy môi trường không chứa men vi sinh không làm phân hủy cellulose.',true,''],
      ['Trong thí nghiệm trên, nhiệt độ càng cao càng thuận lợi cho quá trình phân hủy cellulose.',false,'Khi nhiệt độ tăng, lượng bông còn lại lúc giảm lúc tăng; ở 55 °C phân hủy kém hơn ở 37 °C.'],
      ['Ở nhiệt độ tối ưu trong thí nghiệm, phần trăm khối lượng bông bị phân hủy lớn hơn 60%.',true,'Nhiệt độ tối ưu là 37 °C: (2,03 − 0,81) / 2,03 × 100% ≈ 60,1%.']]},
-   {q:'Amino acid X có công thức khung phân tử như hình trong đề gốc, ứng với CH₃–CH(NH₂)–COOH.',topic:'c3',items:[
+   {q:'Amino acid X có công thức cấu tạo CH₃–CH(NH₂)–COOH.',topic:'c3',items:[
      ['Cho X phản ứng với HCl thu được chất hữu cơ Y, cho Y phản ứng với NaOH dư thu được chất hữu cơ Z. Công thức phân tử của Z là C₃H₇O₂NClNa.',false,'Z là H₂N–CH(CH₃)–COONa, công thức phân tử C₃H₆O₂NNa.'],
      ['X thuộc loại α-amino acid.',true,''],
      ['Trong phân tử X, oxygen chiếm 35,96% về khối lượng (làm tròn đến hàng phần trăm).',true,'%O = 32 / 89 × 100% ≈ 35,96%.'],
@@ -2484,7 +2527,7 @@ function ttAct(d,a){const S=d.st,sp=d.sp,s=sp.steps[S.step],say=(...x)=>glSay(d,
   if(S.busy>0){say('','Hãy đợi hiện tượng ở bước trước diễn ra xong rồi làm tiếp.','warn');return}
   if(!s){say('fin','Đã hoàn thành thí nghiệm. Bấm “Làm lại” để làm lại từ đầu.');return}
   if(s.key!==a){const w=sp.wrong&&sp.wrong[a];say('',w||`Chưa đúng thứ tự. Bước tiếp theo: ${s.hint}`,'warn');return}
-  S.step++;ttRun(d,s)}
+  S.step++;sfxAct(a,s);ttRun(d,s)}
 function ttRun(d,s){const S=d.st,dur=s.dur||1.5;
   if(s.fx)glFx(d,s.fx[0],s.fx.slice(1));
   ['lamp','heat','bridge','wired','hold','holdAt','flameT','meter','smokeCol','sparkAt','flashCol'].forEach(k=>{if(s[k]!==undefined)S[k]=s[k]});
@@ -2576,7 +2619,7 @@ function buildTT(B,d){
     lamp.add(mesh(new T.CylinderGeometry(2.6,2.4,1.5,40),new T.MeshPhysicalMaterial({color:0xcfe7f0,transparent:true,opacity:0.35,depthWrite:false,roughness:0.05}),{at:[0,0.85,0],ro:4,cast:false}));
     lamp.add(mesh(new T.CylinderGeometry(0.95,0.95,0.6,24),new T.MeshStandardMaterial({color:0x9a9fa3,metalness:0.8,roughness:0.3}),{at:[0,4.9,0]}));
     lamp.add(mesh(new T.CylinderGeometry(0.2,0.2,0.6,10),new T.MeshStandardMaterial({color:0xf2ead8,roughness:0.9}),{at:[0,5.45,0]}));
-    B.pickable(lamp,'lamp');B.tag(lamp,sp.lampTag||'Đèn cồn','lamp',[0,6.5,0])}
+    B.pickable(lamp,'lamp');B.tag(lamp,sp.lampTag||'Đèn cồn','lamp',[0,3,0])}
   const flameTex=softTex('rgba(255,255,255,1)','rgba(255,255,255,0)');
   const tearTex=canvasTex(128,256,(g,w,h)=>{g.clearRect(0,0,w,h);const sh=(sc,stops)=>{g.save();g.translate(w/2,h*0.86);g.scale(sc,1);const gr=g.createRadialGradient(0,-h*0.1,2,0,-h*0.25,h*0.6);stops.forEach(([o,c])=>gr.addColorStop(o,c));g.fillStyle=gr;g.beginPath();g.moveTo(0,-h*0.84);g.bezierCurveTo(w*0.42,-h*0.42,w*0.36,h*0.08,0,h*0.1);g.bezierCurveTo(-w*0.36,h*0.08,-w*0.42,-h*0.42,0,-h*0.84);g.fill();g.restore()};
     sh(1,[[0,'rgba(255,255,255,0.95)'],[0.35,'rgba(255,255,255,0.75)'],[0.75,'rgba(255,255,255,0.25)'],[1,'rgba(255,255,255,0)']])});
@@ -2622,6 +2665,9 @@ function buildTT(B,d){
   const NS=220,spk=new T.InstancedMesh(new T.SphereGeometry(0.07,6,4),new T.MeshBasicMaterial({color:0xffd27a,toneMapped:false}),NS);spk.count=0;spk.renderOrder=10;scene.add(spk);
   const SP=Array.from({length:NS},()=>({life:0,p:new T.Vector3(),v:new T.Vector3()}));let spAcc=0;
   const fLight=new T.PointLight(0xffffff,0,60,1.6);scene.add(fLight);
+  /* ánh lửa đèn cồn hắt lên bàn, lung linh theo ngọn lửa */
+  const lampL=new T.PointLight(0xffb347,0,34,1.7);lampL.position.copy(LP).add(new T.Vector3(0,8.5,0));scene.add(lampL);
+  const snd={flash:0,boomT:0};const hexD=(a,b)=>{const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);return(Math.abs((x>>16)-(y>>16))+Math.abs(((x>>8)&255)-((y>>8)&255))+Math.abs((x&255)-(y&255)))/765};
   const glowS=new T.Sprite(new T.SpriteMaterial({map:softTex('rgba(255,255,255,1)','rgba(255,255,255,0)'),transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0}));glowS.renderOrder=9;scene.add(glowS);
   const EX=sp.extra?sp.extra(B,{VS,LP,S,srgb}):null;
   const steam=Array.from({length:8},(_,i)=>{const sp2=new T.Sprite(new T.SpriteMaterial({map:smokeTex,transparent:true,depthWrite:false,opacity:0}));sp2.userData.t=i/8;scene.add(sp2);return sp2});
@@ -2674,11 +2720,16 @@ function buildTT(B,d){
     /* hơi nước bốc lên khi đun */
     const hv=VS.find(o=>o.kind==='tube'&&o.at==='lamp'&&o.mv>=1&&s.lamp);steam.forEach((m,i)=>{const u=m.userData;u.t=(u.t+dt*0.4)%1;m.visible=!!hv;if(!hv)return;const top=hv.g.localToWorld(new T.Vector3(0,hv.top+0.4,0));m.position.set(top.x+Math.sin(u.t*6+i)*0.5,top.y+u.t*4,top.z);m.scale.setScalar(0.8+u.t*2.4);m.material.opacity=Math.sin(u.t*Math.PI)*0.28});
     /* đèn cồn */
-    const lit=!!(lamp&&s.lamp);fl.forEach((f,i)=>{f.visible=lit;if(!lit)return;const fx=1+Math.sin(now/90+i)*0.06;
-      const fy=1+Math.sin(now/70+i*2)*0.05+Math.sin(now/173)*0.04;
-      if(i===0){f.material.color.set(0x3f6dff);f.material.opacity=0.7;f.scale.set(0.5,1.0*fy,1);f.position.set(LP.x,LP.y+6.25,LP.z)}
-      else if(i===1){f.material.color.set(s.flame);f.material.opacity=0.95;f.scale.set(1.15,3.1*fy,1);f.position.set(LP.x+Math.sin(now/260)*0.04,LP.y+7.25,LP.z)}
-      else{f.material.color.set(s.flame);f.material.opacity=0.28;f.scale.set(2.6*fx,4.2*fy,1);f.position.set(LP.x,LP.y+7.4,LP.z)}});
+    const lit=!!(lamp&&s.lamp),tint=lit?Math.min(1,hexD(s.flame,'#ffb347')*3.2):0;fl.forEach((f,i)=>{f.visible=lit;if(!lit)return;const fx=1+Math.sin(now/90+i)*0.06+Math.sin(now/37+i)*0.025*tint;
+      const fy=1+Math.sin(now/70+i*2)*0.05+Math.sin(now/173)*0.04+Math.sin(now/41)*0.05*tint;
+      if(i===0){f.material.color.set(0x3f6dff);f.material.opacity=0.7*(1-tint*0.5);f.scale.set(0.5,1.0*fy,1);f.position.set(LP.x,LP.y+6.25,LP.z)}
+      else if(i===1){f.material.color.set(s.flame);f.material.opacity=0.95-tint*0.25;f.scale.set(1.15+tint*0.75,(3.1+tint*2.2)*fy,1);f.position.set(LP.x+Math.sin(now/260)*0.04,LP.y+7.25+tint*1.1,LP.z)}
+      else{f.material.color.set(s.flame);f.material.opacity=0.28+tint*0.42;f.scale.set((2.6+tint*1.9)*fx,(4.2+tint*3.4)*fy,1);f.position.set(LP.x,LP.y+7.4+tint*1.6,LP.z)}});
+    lampL.intensity=lit?(0.4+tint*0.9)*(0.86+Math.sin(now/53)*0.08+Math.sin(now/131)*0.06):0;if(lit)srgb(lampL.color,s.flame);
+    /* âm thanh theo hiện tượng: lửa cháy, sủi bọt, khí thoát ra, tia lửa, tiếng nổ bùng */
+    {let fz=0,fu=0;VS.forEach((o,i)=>{const v=s.ves[i];if(v.v>0||v.solid)fz=Math.max(fz,Math.min(1,v.gas)+((o.at==='lamp'&&o.mv>=1&&s.lamp)?0.35:0));fu=Math.max(fu,v.fume||0,(v.fumeOut||0))});
+      SFX.level('flame',lit?0.55+tint*0.5:0);SFX.level('fizz',fz);SFX.level('crackle',s.sparks);SFX.level('hiss',Math.max(s.smoke*0.7,fu*0.4,s.sFire*0.8));
+      snd.boomT-=dt;if(s.flash>=0.95&&snd.flash<0.95&&s.sparks>0.5){snd.boomT=1.5;SFX.boom(1);shake3d(B.renderer.domElement,2.4)}else if(snd.boomT<=0&&s.flash>=0.6&&snd.flash<0.6){snd.boomT=1;SFX.ignite()}snd.flash=s.flash;SFX.tick(dt)}
     /* mẫu vật và tay cầm */
     let hp=null;
     if(holder){const hi=s.hold,flameP=LP.clone().add(new T.Vector3(sp.holder==='wire'?-0.25:-0.6,sp.holder==='wire'?6.9:(s.holdAt==='near'?11.6:8.4),0));
@@ -3250,7 +3301,21 @@ ttLab({id:'tnh',route:'lab-nhiet-nhom',ch:['chuong-6','Chương 6. Đại cươn
   tools:[['al','Bột Al','2,7 g'],['fe2o3','Bột Fe₂O₃','8 g'],['mix','Trộn đều','đũa thủy tinh'],['mg','Băng Mg','cắm làm ngòi'],['fire','Mồi lửa','châm ngòi Mg'],['cool','Để nguội','tách xỉ']],
   init(S){S.sparkAt='v0';S.fuse=0},
   extra(B,c){const {T,scene,mesh}=B,o=c.VS[0];const rb=mesh(new T.BoxGeometry(0.06,2.6,0.32),new T.MeshStandardMaterial({color:0xd9dcde,metalness:0.8,roughness:0.3}),{});scene.add(rb);
-    return{frame(dt,now,S){rb.visible=S.fuse>0.02;rb.scale.y=Math.max(0.05,S.fuse);rb.position.set(o.g.position.x+0.2,o.g.position.y+1.6+1.3*S.fuse,o.g.position.z)}}},
+    /* sắt nóng chảy đỏ rực: ánh sáng cam hắt ra xung quanh, vũng sáng trên chén */
+    const hot=new T.PointLight(0xff7a1a,0,45,1.5);scene.add(hot);
+    const pool=new T.Sprite(new T.SpriteMaterial({map:B.softTex('rgba(255,255,255,1)','rgba(255,255,255,0)'),color:0xff8a2a,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:0}));pool.renderOrder=9;scene.add(pool);
+    const lava=mesh(new T.CircleGeometry(1.25,32),new T.MeshBasicMaterial({color:0xffa040,toneMapped:false,transparent:true,opacity:0}),{cast:false});lava.rotation.x=-Math.PI/2;lava.renderOrder=5;scene.add(lava);
+    /* sau khi nguội: lớp xỉ Al₂O₃ trên chén và cục sắt lấy ra đặt cạnh chén */
+    const slag=mesh(new T.CylinderGeometry(1.55,1.7,0.28,20,1),new T.MeshStandardMaterial({color:0xd8d4cc,roughness:0.95}),{});slag.visible=false;scene.add(slag);
+    const bead=new T.Group();bead.add(mesh(new T.SphereGeometry(0.95,24,16),new T.MeshStandardMaterial({color:0x7d8287,metalness:0.85,roughness:0.42}),{at:[0,0.55,0]}));bead.children[0].scale.set(1.25,0.62,1.05);
+    bead.position.set(o.g.position.x+5.2,0,o.g.position.z+1.2);bead.visible=false;scene.add(bead);B.tag(bead,'Cục sắt (Fe)',null,[0,2.2,0]);
+    return{frame(dt,now,S){rb.visible=S.fuse>0.02;rb.scale.y=Math.max(0.05,S.fuse);rb.position.set(o.g.position.x+0.2,o.g.position.y+1.6+1.3*S.fuse,o.g.position.z);
+      const v=S.ves[0],g=v.glow||0,fl=0.82+Math.sin(now/47)*0.1+Math.sin(now/113)*0.08,top=o.g.position.y+1.05+0.65*(0.8+(v.size||0)*0.6)+0.05;
+      hot.intensity=g*5.5*fl;hot.position.set(o.g.position.x,top+2.2,o.g.position.z+1);
+      pool.visible=lava.visible=g>0.02;if(g>0.02){pool.position.set(o.g.position.x,top+0.3,o.g.position.z);pool.scale.setScalar(4+g*5*fl);pool.material.opacity=Math.min(1,g*0.9);
+        lava.position.set(o.g.position.x,top,o.g.position.z);lava.material.opacity=Math.min(0.95,g*1.2);lava.material.color.setRGB(1,0.45+0.35*g*fl,0.12*g)}
+      const cooled=S.step>=6&&g<0.35;slag.visible=cooled;if(cooled){slag.position.set(o.g.position.x,top-0.05,o.g.position.z)}
+      bead.visible=S.step>=6&&S.busy===0}}},
   steps:[
     {key:'al',label:'Cho 2,7 g bột nhôm vào chén nung đặt trong khay cát.',hint:'Bấm lọ Al.',to:[[0,{solid:'chunk',solidCol:'#c4c8cb',size:0.3,desc:'Bột nhôm màu trắng bạc'}]],msg:['Bột nhôm màu trắng bạc.','']},
     {key:'fe2o3',label:'Thêm 8 g bột Fe₂O₃.',hint:'Bấm lọ Fe₂O₃.',to:[[0,{solidCol:'#9a5b4e',size:1,desc:'Bột nhôm và bột đỏ nâu chưa trộn đều'}]],msg:['Bột Fe₂O₃ màu đỏ nâu.','Tỉ lệ mol Al : Fe₂O₃ = 0,1 : 0,05 = 2 : 1 đúng theo phương trình.']},
@@ -4676,7 +4741,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-pwa="go"
 /* ---------- ROUTER ---------- */
 let lastRoute=null;
 function render(){
-  const r=location.hash.slice(1);
+  const r=location.hash.slice(1);SFX.quiet();
   if(r!==lastRoute&&r!=='tim-kiem'){listState.filterCh=null;listState.filterType=null;listState.page=1}
   lastRoute=r;
   let html;
@@ -4734,6 +4799,7 @@ $('#view').addEventListener('click',e=>{
   else if(e.target.id==='dlBtn'){$('#dlNote').hidden=false}
   else if(e.target.id==='lFocus'&&window.lab3d){const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Xem toàn bàn':'Nhìn cận ống nghiệm';lab3d.focus(on)}
   else if(e.target.closest('[data-lab]'))labAct(e.target.closest('[data-lab]').dataset.lab);
+  else if(e.target.closest('[data-snd]')){const on=SFX.toggle();document.querySelectorAll('[data-snd]').forEach(b=>b.setAttribute('aria-pressed',on))}
   else if(e.target.closest('[data-ui]')){const b=e.target.closest('[data-ui]'),o=cur3d();if(o){const k=b.dataset.ui==='tags'?'show':'pip';o.ui[k]=!o.ui[k];b.setAttribute('aria-pressed',o.ui[k]);o.showZoom&&o.showZoom()}}
   else if(e.target.closest('[data-gl]')){const d=GL[location.hash.slice(1)];if(d)glAct(d,e.target.closest('[data-gl]').dataset.gl)}
   else if(e.target.id==='gFocus'){const d=GL[location.hash.slice(1)],o=d&&gl3(d);if(o){const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'Xem toàn bàn':d.focusLabel;o.focus(on)}}
