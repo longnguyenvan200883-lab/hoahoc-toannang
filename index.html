@@ -941,7 +941,7 @@ function labUpdate(){
   $('#gAg').textContent=L.ag;$('#gNh').textContent=L.drops;$('#gProg').textContent=Math.round(L.prog*100);
   $('#lBathBtn').classList.toggle('on',L.bath);
   $('#lBathBtn').querySelector('span').textContent=L.bath?'Đang ngâm. Bấm để nhấc ra':'Ngâm ống vào nước 60–70 °C';
-  const done=[L.ag>0,labTollens(),!!L.sugar,L.prog>=1&&!L.powder];const cur=done.indexOf(false);if(!L.xuOk&&!L.demo&&done.every(Boolean)){L.xuOk=true;xuLab('phong-lab',3)}
+  const done=[L.ag>0,labTollens(),!!L.sugar,L.prog>=1&&!L.powder];const cur=done.indexOf(false);if(!L.xuOk&&!L.demo&&done.every(Boolean)){L.xuOk=true;try{xuLab('phong-lab',3)}catch(e){}}
   [...$('#lSteps').children].forEach((li,i)=>{li.className=done[i]?'done':i===cur?'cur':''});
   $('#lSteps').children[2].textContent=`Thêm 1 mL dung dịch ${(SUGARS[$('#lSugar').value]||SUGARS.glucose).name.toLowerCase()} 1%.`;
   const log=$('#lLog'),n=L.log.length;
@@ -1509,7 +1509,7 @@ function titUpdate(){
   guide3(titNext(),6,window.titr3d);
   $('#tgV').textContent=L.filled?fmtV(L.V):'—';$('#tgFe').textContent=L.fe?Math.round(tFeLeft()*100)+'%':'—';$('#tgN').textContent=L.trials.length;
   const ob=$('#tOpenBtn');ob.classList.toggle('on',!!L.flow);ob.querySelector('span').textContent=L.flow?'Đang chảy. Bấm để đóng khóa':'Mở cho chảy thành dòng';
-  const done=[L.filled,L.fe,L.acid,L.V>0&&L.fe,L.ended||L.over,L.trials.length>=3];const cur=done.indexOf(false);if(!L.xuOk&&!L.demoUsed&&L.trials.filter(t=>!t.over).length>=3){L.xuOk=true;xuLab('chuan-do',4)}
+  const done=[L.filled,L.fe,L.acid,L.V>0&&L.fe,L.ended||L.over,L.trials.length>=3];const cur=done.indexOf(false);if(!L.xuOk&&!L.demoUsed&&L.trials.filter(t=>!t.over).length>=3){L.xuOk=true;try{xuLab('chuan-do',4)}catch(e){}}
   [...$('#tSteps').children].forEach((li,i)=>{li.className=done[i]?'done':i===cur?'cur':''});
   const log=$('#tLog'),n=L.log.length;
   if(log.dataset.n!=n){log.dataset.n=n;log.innerHTML=n?L.log.map(e=>`<li class="${e.kind}"><span class="lt">${mmss(e.t)}</span><div><b>${e.msg}</b>${e.why?`<small>${e.why}</small>`:''}</div></li>`).join(''):`<li><span class="lt">--:--</span><div>Chưa có hiện tượng. Bắt đầu bằng bước 1: nạp KMnO₄ vào buret.</div></li>`;log.scrollTop=log.scrollHeight}
@@ -1718,7 +1718,7 @@ function glUpdate(d){
   $('#gTemp3').textContent=d.topLabel()+(S.run?` · ${mmss(S.clock)}`:'');
   $('#gGauge').innerHTML=d.gauge()+`<span>Tua nhanh: <b>×${d.speed}</b></span>`;
   d.toolState&&d.toolState();
-  const done=d.done(),cur=done.indexOf(false);if(!d.S.xuOk&&!d.S.demoUsed&&done.length&&done.every(Boolean)){d.S.xuOk=true;xuLab(d.route,3)}[...$('#gSteps').children].forEach((li,i)=>{li.className=done[i]?'done':i===cur?'cur':''});
+  const done=d.done(),cur=done.indexOf(false);if(!d.S.xuOk&&!d.S.demoUsed&&done.length&&done.every(Boolean)){d.S.xuOk=true;try{xuLab(d.route,3)}catch(e){}}[...$('#gSteps').children].forEach((li,i)=>{li.className=done[i]?'done':i===cur?'cur':''});
   const log=$('#gLog'),n=S.log.length;
   if(log.dataset.n!=n){log.dataset.n=n;log.innerHTML=n?S.log.map(e=>`<li class="${e.kind}"><span class="lt">${mmss(e.t)}</span><div><b>${e.msg}</b>${e.why?`<small>${e.why}</small>`:''}</div></li>`).join(''):`<li><span class="lt">--:--</span><div>Chưa có hiện tượng. Làm theo hướng dẫn ở góc trên khung 3D.</div></li>`;log.scrollTop=log.scrollHeight}
   const shown=d.eqs.filter(([k])=>S.eq.has(k));
@@ -3637,7 +3637,7 @@ function exRefresh(E){const s=exLoad(E.id);if(!s||s.done||!$('#exNav'))return;co
   $('#exProg').textContent=` · đã làm ${done}/${a.length} câu`;$('#exLeft').textContent=done<a.length?`Còn ${a.length-done} câu chưa trả lời.`:'Bạn đã trả lời tất cả các câu.'}
 function exTick(E){const s=exLoad(E.id),t=$('#exTimer');if(!s||s.done||!t)return;const left=Math.max(0,E.minutes*60-Math.floor((Date.now()-s.start)/1000));
   t.textContent=mmss(left);t.classList.toggle('low',left<300);if(!left)exSubmit(E,true)}
-function exSubmit(E,auto){const s=exLoad(E.id);if(!s||s.done)return;s.done=true;s.end=Date.now();const g=exGrade(E,s);s.total=g.total;s.auto=!!auto;if(s.hs)sbQueue(E,s,g,auto);s.xu=xuExam(E,g,(s.end-s.start)/1000);exSave(E.id,s);
+function exSubmit(E,auto){const s=exLoad(E.id);if(!s||s.done)return;s.done=true;s.end=Date.now();const g=exGrade(E,s);s.total=g.total;s.auto=!!auto;if(s.hs)sbQueue(E,s,g,auto);try{s.xu=xuExam(E,g,(s.end-s.start)/1000)}catch(e){}exSave(E.id,s);
   try{const h=exHist(E.id);h.push({at:s.end,total:g.total,secs:Math.round((s.end-s.start)/1000)});localStorage.setItem(exKey(E.id)+'-ls',JSON.stringify(h.slice(-20)))}catch(e){}
   clearInterval(EX.timer);render();window.scrollTo(0,0);sbFlush()}
 function viewExamResult(E,s){
@@ -4728,18 +4728,23 @@ $('#view').addEventListener('submit',async e=>{if(e.target.id!=='gbForm')return;
    tiêu xu để đổi danh hiệu (mua theo thứ tự) và màu giao diện. Mọi đề thi, thí nghiệm, bài được giao luôn miễn phí; không bán xu bằng tiền. ---------- */
 const XU_IC='<svg class="xu-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="#E8B44C" stroke="#A9781E" stroke-width="1.4"/><circle cx="10" cy="10" r="5.7" fill="none" stroke="#B9862A" stroke-width="1.1"/><path d="M8 7.7l4 4.6M12 7.7l-4 4.6" stroke="#7A5310" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const XU_START=10,XU_MIN_SECS=600;
-const XU_DH=[['Tập sự phòng lab',10],['Người giữ đèn cồn',15],['Thợ pha dung dịch',20],['Thám tử chất chỉ thị',30],['Nhà giả kim',40],['Kỹ sư điện phân',50],
-  ['Chiến binh oxi hóa – khử',70],['Bậc thầy phản ứng',85],['Chuyên gia chuẩn độ',100],['Nhà hóa học trẻ',150],['Viện sĩ bảng tuần hoàn',200],['Giáo sư Hóa học',300],
-  ['Huyền thoại phòng lab',400],['Bậc thầy phức chất',500],['Hiền triết nguyên tố',650],['Đại sư Hóa học',800],['Kiến trúc sư phân tử',1000],['Người thuần hóa nguyên tố',1200],['Nhà phát kiến',1500],['Huyền thoại Hóa học 12',2000]];
+/* giá tăng dần, tổng 785 xu: học sinh bình thường (~140 xu/năm) đạt bậc 3, học sinh chăm (~450 xu/năm) đạt bậc 5, học sinh xuất sắc mới đủ bậc 6 */
+const XU_DH=[['Tập sự phòng lab',5],['Người giữ đèn cồn',5],['Thợ pha dung dịch',10],['Thám tử chất chỉ thị',10],['Nhà giả kim',15],['Kỹ sư điện phân',15],
+  ['Chiến binh oxi hóa – khử',20],['Bậc thầy phản ứng',25],['Chuyên gia chuẩn độ',25],['Nhà hóa học trẻ',30],['Viện sĩ bảng tuần hoàn',35],['Giáo sư Hóa học',40],
+  ['Huyền thoại phòng lab',45],['Bậc thầy phức chất',50],['Hiền triết nguyên tố',55],['Đại sư Hóa học',60],['Kiến trúc sư phân tử',70],['Người thuần hóa nguyên tố',80],['Nhà phát kiến',90],['Huyền thoại Hóa học 12',100]];
 const XU_BAC=[[0,'Bậc 1 · Làm quen'],[3,'Bậc 2 · Khám phá'],[6,'Bậc 3 · Thành thạo'],[9,'Bậc 4 · Xuất sắc'],[12,'Bậc 5 · Chuyên gia'],[16,'Bậc 6 · Huyền thoại']];
 const XU_MAU=[['','Xanh dương (mặc định)',0,'#1B5FA3'],['luc','Lục bảo',20,'#17795E'],['tim','Tím thạch anh',20,'#6646AE'],['cam','Cam đồng',20,'#A4530F'],['hong','Hồng phenolphthalein',20,'#B02E69']];
 const XU_CACH=[['Tự làm xong một thí nghiệm ảo (không bấm “Làm mẫu”)','3','Mỗi thí nghiệm 1 lần'],['Chuẩn độ KMnO₄ đủ 3 lần đo hợp lệ','4','1 lần'],
   ['Đúng hết phần “Kiểm tra nhanh” của một thí nghiệm, câu nào cũng chọn đúng ngay lần đầu','2','Mỗi thí nghiệm 1 lần'],['Tính đúng nồng độ FeSO₄ ở bài chuẩn độ','2','1 lần'],
   ['Nộp một đề, đạt dưới 5 điểm','2','Lần nộp đầu của mỗi đề; làm ít nhất 10 phút'],['Nộp một đề, đạt 5 đến 7,75 điểm','3','như trên'],['Nộp một đề, đạt từ 8 điểm trở lên','4','như trên'],
-  ['Làm lại đề và vượt điểm cao nhất cũ từ 1 điểm trở lên','2','Mỗi lần vượt; làm ít nhất 10 phút'],['Mỗi ngày có học (kiếm được ít nhất 1 xu)','1','Mỗi ngày'],['Học đủ 7 ngày liên tiếp','4','Mỗi 7 ngày liên tiếp']];
+  ['Làm lại đề và vượt điểm cao nhất cũ từ 1 điểm trở lên','2','Mỗi đề 1 lần; làm ít nhất 10 phút'],['Mỗi ngày có học (kiếm được ít nhất 1 xu)','1','Mỗi ngày'],['Học đủ 7 ngày liên tiếp','4','Mỗi 7 ngày liên tiếp']];
 const xuEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function xuGet(){let X=lsGet('xu',null);if(!X||typeof X!=='object'){X={bal:XU_START,tot:XU_START,log:[{t:Date.now(),n:XU_START,why:'Quà tặng khi mở ví'}]};lsSet('xu',X)}
-  return Object.assign({bal:0,tot:0,log:[],got:{},days:[],dhN:0,dh:-1,own:{},mau:'',best:{},tq:{}},X)}
+/* đọc ví; dữ liệu hỏng hoặc thiếu trường vẫn trả về ví hợp lệ */
+const xuObj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},xuNum=(v,d)=>typeof v==='number'&&isFinite(v)?v:d;
+function xuGet(){let X=lsGet('xu',null);if(!X||typeof X!=='object'||Array.isArray(X)){X={bal:XU_START,tot:XU_START,log:[{t:Date.now(),n:XU_START,why:'Quà tặng khi mở ví'}]};lsSet('xu',X)}
+  return{bal:Math.max(0,Math.round(xuNum(X.bal,0))),tot:xuNum(X.tot,0),log:(Array.isArray(X.log)?X.log:[]).filter(l=>l&&typeof l==='object'&&typeof l.n==='number'),got:xuObj(X.got),
+    days:(Array.isArray(X.days)?X.days:[]).filter(d=>typeof d==='string'),dhN:Math.max(0,Math.min(XU_DH.length,Math.floor(xuNum(X.dhN,0)))),dh:Math.floor(xuNum(X.dh,-1)),
+    own:xuObj(X.own),mau:typeof X.mau==='string'?X.mau:'',best:xuObj(X.best),tq:xuObj(X.tq)}}
 const xuSet=X=>lsSet('xu',X);
 const xuPrevDay=d=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()-1);return gbDay(t)};
 function xuStreak(days){const S=new Set(days);let d=gbDay(),n=0;if(!S.has(d))d=xuPrevDay(d);while(S.has(d)){n++;d=xuPrevDay(d)}return n}
@@ -4759,15 +4764,15 @@ function xuAccent(){const X=xuGet(),r=document.documentElement;if(X.mau&&X.own[X
 const xuLabName=r=>(LAB_LIST.find(x=>x[0]===r)||[])[1]||r;
 const xuLab=(r,n)=>xuAdd('lab:'+r,n,'Tự làm xong thí nghiệm '+xuLabName(r));
 /* câu hỏi nhanh của thí nghiệm: chỉ tính lần chọn đầu tiên của mỗi câu; đúng hết thì được 2 xu */
-function xuQuiz(r,i,ok,N){const X=xuGet(),Q=X.tq[r]=X.tq[r]||{};if(i in Q)return;Q[i]=ok?1:0;xuSet(X);
+function xuQuiz(r,i,ok,N){const X=xuGet(),Q=X.tq[r]=xuObj(X.tq[r]);if(i in Q)return;Q[i]=ok?1:0;xuSet(X);
   const v=Object.values(Q);if(v.length>=N&&v.every(Boolean))xuAdd('quiz:'+r,2,'Đúng hết câu hỏi nhanh · '+xuLabName(r))}
-/* nộp đề: lần nộp đầu (làm ≥ 10 phút) được 2/3/4 xu theo điểm; làm lại vượt điểm cao nhất cũ ≥ 1 điểm được 2 xu */
-function xuExam(E,g,secs){if(secs<XU_MIN_SECS)return{n:0,why:'short'};const X=xuGet(),best=X.best[E.id];let n=0,why='';
-  if(best==null){n=g.total>=8?4:g.total>=5?3:2;why=`Nộp đề ${E.short} (${exFmt(g.total)} điểm)`}
-  else if(g.total-best>=1-1e-9){n=2;why=`Vượt điểm cũ đề ${E.short}: ${exFmt(best)} → ${exFmt(g.total)}`}
+/* nộp đề: lần nộp đầu (làm ≥ 10 phút) được 2/3/4 xu theo điểm; làm lại vượt điểm cao nhất cũ ≥ 1 điểm được 2 xu, mỗi đề 1 lần */
+function xuExam(E,g,secs){if(secs<XU_MIN_SECS)return{n:0,why:'short'};const X=xuGet(),best=X.best[E.id];let n=0,why='',key=null,code='same';
+  if(best==null){n=g.total>=8?4:g.total>=5?3:2;why=`Nộp đề ${E.short} (${exFmt(g.total)} điểm)`;code='first'}
+  else if(g.total-best>=1-1e-9){if(X.got['up:'+E.id])code='upDone';else{n=2;key='up:'+E.id;why=`Vượt điểm cũ đề ${E.short}: ${exFmt(best)} → ${exFmt(g.total)}`;code='up'}}
   if(best==null||g.total>best){X.best[E.id]=g.total;xuSet(X)}
-  return{n:n?xuAdd(null,n,why):0,why:best==null?'first':n?'up':'same'}}
-const xuExamNote=x=>{const t=x.n>0?`Em nhận được <b>+${x.n} xu</b> học tập.`:x.why==='short'?'Bài làm dưới 10 phút nên không được cộng xu.':x.why==='same'?'Chưa vượt điểm cao nhất cũ từ 1 điểm trở lên nên không cộng thêm xu.':'';
+  return{n:n?xuAdd(key,n,why):0,why:code}}
+const xuExamNote=x=>{const t=x.n>0?`Em nhận được <b>+${x.n} xu</b> học tập.`:x.why==='short'?'Bài làm dưới 10 phút nên không được cộng xu.':x.why==='same'?'Chưa vượt điểm cao nhất cũ từ 1 điểm trở lên nên không cộng thêm xu.':x.why==='upDone'?'Em đã nhận thưởng vượt điểm ở đề này rồi (mỗi đề 1 lần).':'';
   return t?`<p class="note xu-note">${XU_IC}<span>${t} <a href="#vi-xu">Xem ví xu</a></span></p>`:''};
 const xuBar=()=>{const X=xuGet(),t=xuTitle(X);return`<a class="box xu-bar" href="#vi-xu">${XU_IC}<span>Em đang có <b>${X.bal} xu</b>${t?` · danh hiệu <b>${xuEsc(t)}</b>`:''}. Tự làm thí nghiệm, nộp đề để kiếm xu và đổi danh hiệu.</span><span class="xu-go">Ví xu ›</span></a>`};
 function viewXu(){const X=xuGet(),st=xuStreak(X.days),t=xuTitle(X),n=X.dhN;
@@ -4798,7 +4803,7 @@ $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-xu]');if
     if(k&&!X.own[k]){if(!confirm(`Đổi ${it[2]} xu lấy màu giao diện “${it[1]}”?`))return;X=xuSpend(it[2],'Đổi màu giao diện '+it[1]);if(!X)return;X.own[k]=1}X.mau=k;xuSet(X);xuAccent()}
   else return;
   xuChip();const y=window.scrollY;render();window.scrollTo(0,y)});
-xuAccent();xuChip();
+try{xuAccent();xuChip()}catch(e){}
 
 /* ---------- THƯ VIỆN: BÀI TẬP THEO CHƯƠNG (làm trực tiếp, có lời giải) ---------- */
 /* Bài tập theo chương: 3 dạng như đề thi 2025 – trắc nghiệm (bộ 20 câu), đúng/sai (bộ 4 câu), trả lời ngắn (bộ 6 câu) */
@@ -4963,11 +4968,11 @@ $('#view').addEventListener('change',e=>{
   if(e.target.id==='lSugar')labUpdate();
   if(e.target.id==='gFat'){const d=GL[location.hash.slice(1)];if(d)glUpdate(d)}
   const m3=e.target.name&&e.target.name.match(/^gq-(\w+)-(\d)$/);
-  if(m3){const d=Object.values(GL).find(x=>x.id===m3[1]),i=+m3[2],q=d.quiz[i],ok=+e.target.value===q[2],fb=$('#gfb-'+d.id+'-'+i);fb.className='fb '+(ok?'r':'w');fb.textContent=(ok?'Đúng. ':'Chưa đúng. Đáp án '+'ABCD'[q[2]]+'. ')+q[3];xuQuiz(d.route,i,ok,d.quiz.length)}
+  if(m3){const d=Object.values(GL).find(x=>x.id===m3[1]),i=+m3[2],q=d.quiz[i],ok=+e.target.value===q[2],fb=$('#gfb-'+d.id+'-'+i);fb.className='fb '+(ok?'r':'w');fb.textContent=(ok?'Đúng. ':'Chưa đúng. Đáp án '+'ABCD'[q[2]]+'. ')+q[3];try{xuQuiz(d.route,i,ok,d.quiz.length)}catch(e){}}
   const m=e.target.name&&e.target.name.match(/^lq(\d)$/);
-  if(m){const i=+m[1],q=LABQ[i],ok=+e.target.value===q[2],fb=$('#lfb'+i);fb.className='fb '+(ok?'r':'w');fb.textContent=(ok?'Đúng. ':'Chưa đúng. Đáp án '+'ABCD'[q[2]]+'. ')+q[3];xuQuiz('phong-lab',i,ok,LABQ.length)}
+  if(m){const i=+m[1],q=LABQ[i],ok=+e.target.value===q[2],fb=$('#lfb'+i);fb.className='fb '+(ok?'r':'w');fb.textContent=(ok?'Đúng. ':'Chưa đúng. Đáp án '+'ABCD'[q[2]]+'. ')+q[3];try{xuQuiz('phong-lab',i,ok,LABQ.length)}catch(e){}}
   const m2=e.target.name&&e.target.name.match(/^tq(\d)$/);
-  if(m2){const i=+m2[1],q=TITQ[i],ok=+e.target.value===q[2],fb=$('#tfb'+i);fb.className='fb '+(ok?'r':'w');fb.textContent=(ok?'Đúng. ':'Chưa đúng. Đáp án '+'ABCD'[q[2]]+'. ')+q[3];xuQuiz('chuan-do',i,ok,TITQ.length)}
+  if(m2){const i=+m2[1],q=TITQ[i],ok=+e.target.value===q[2],fb=$('#tfb'+i);fb.className='fb '+(ok?'r':'w');fb.textContent=(ok?'Đúng. ':'Chưa đúng. Đáp án '+'ABCD'[q[2]]+'. ')+q[3];try{xuQuiz('chuan-do',i,ok,TITQ.length)}catch(e){}}
 });
 $('#view').addEventListener('submit',e=>{
   if(e.target.id!=='tCalc')return;e.preventDefault();
@@ -4976,7 +4981,7 @@ $('#view').addEventListener('submit',e=>{
   const avg=ok.reduce((a,t)=>a+t.V,0)/ok.length,exp=5*CK*avg/VFE,x=parseFloat($('#tCin').value.replace(',','.'));
   const f=v=>v.toFixed(4).replace('.',',');
   if(isNaN(x)){fb.className='fb w';fb.textContent='Nhập một số, ví dụ 0,1050.';return}
-  const good=Math.abs(x-exp)/exp<=0.01;fb.className='fb '+(good?'r':'w');if(good)xuAdd('tcalc',2,'Tính đúng nồng độ FeSO₄ ở phòng chuẩn độ');
+  const good=Math.abs(x-exp)/exp<=0.01;fb.className='fb '+(good?'r':'w');if(good)try{xuAdd('tcalc',2,'Tính đúng nồng độ FeSO₄ ở phòng chuẩn độ')}catch(e){}
   fb.textContent=good?`Đúng. C = 5 × 0,02 × ${fmtV(avg)} / 10,00 = ${f(exp)} M. Nồng độ thật của mẫu là ${f(TIT.C)} M (sai số ${(Math.abs(exp-TIT.C)/TIT.C*100).toFixed(1).replace('.',',')}%).`
     :`Chưa đúng. Kiểm tra lại: n(Fe²⁺) = 5 × n(KMnO₄) = 5 × 0,02 × V(L); V trung bình = ${fmtV(avg)} mL.`;
 });
