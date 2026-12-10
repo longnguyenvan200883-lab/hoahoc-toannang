@@ -1745,7 +1745,7 @@ function make3dGeneric(d){
   return{mount(){const el=document.getElementById('l3d');if(!el)return;st.el=el;el.prepend(renderer.domElement);B.mountUI(el);const ld=document.getElementById('l3dLoad');if(ld)ld.remove();ro.disconnect();ro.observe(el);cancelAnimationFrame(st.raf);st.last=0;st.raf=requestAnimationFrame(frame)},
     pause(){cancelAnimationFrame(st.raf);st.raf=0;ro.disconnect()},kill(){cancelAnimationFrame(st.raf);ro.disconnect();try{renderer.dispose();renderer.forceContextLoss()}catch(e){}renderer.domElement.remove()},ui:B.ui,showZoom:B.showZoom,
     fx(n,a){impl.fx&&impl.fx(n,a)},
-    focus(on){st.focus=on;if(on){const t=impl.focusTarget();ctl.target.copy(t);cam.position.copy(t).add(new T.Vector3(...impl.focusOff))}else{ctl.target.set(...d.tgt);cam.position.set(...d.cam)}}};
+    focus(on){st.focus=on;impl.onFocus&&impl.onFocus(on);if(on){const t=impl.focusTarget();ctl.target.copy(t);cam.position.copy(t).add(new T.Vector3(...impl.focusOff))}else{ctl.target.set(...d.tgt);cam.position.set(...d.cam)}}};
 }
 
 /* ---------- PHÒNG LAB: ESTER HÓA (điều chế ethyl acetate) ---------- */
@@ -2527,12 +2527,19 @@ function ttAct(d,a){const S=d.st,sp=d.sp,s=sp.steps[S.step],say=(...x)=>glSay(d,
   if(S.busy>0){say('','Hãy đợi hiện tượng ở bước trước diễn ra xong rồi làm tiếp.','warn');return}
   if(!s){say('fin','Đã hoàn thành thí nghiệm. Bấm “Làm lại” để làm lại từ đầu.');return}
   if(s.key!==a){const w=sp.wrong&&sp.wrong[a];say('',w||`Chưa đúng thứ tự. Bước tiếp theo: ${s.hint}`,'warn');return}
-  S.step++;sfxAct(a,s);ttRun(d,s)}
-function ttRun(d,s){const S=d.st,dur=s.dur||1.5;
-  if(s.fx)glFx(d,s.fx[0],s.fx.slice(1));
+  S.step++;if(!ttRun(d,s))sfxAct(a,s)}
+/* rót bằng lọ: bước thêm từ vài mL trở lên của một hóa chất trên bàn (nhỏ giọt thì vẫn dùng ống nhỏ giọt) */
+const POUR_T={first:1.65,each:2.35};
+function ttPourPlan(d,s){const S=d.st,sp=d.sp,r=(sp.reagents||[]).find(x=>x.k===s.key);if(!r||!s.to||s.noPour)return null;
+  const isDrop=s.fx&&s.fx[0]==='drop';if(isDrop&&(/^Nhỏ/i.test(s.label)||!/mL/.test(s.label)))return null;
+  const idx=[...new Set(s.to.filter(([i,p])=>p.v!=null&&p.v>S.ves[i].v+0.01&&!(p.delay>0)).map(([i])=>i))];if(!idx.length)return null;
+  return{k:r.k,idx,col:isDrop&&s.fx[2]?s.fx[2]:(r.col||'#e8f0f4')}}
+function ttRun(d,s){const S=d.st,dur=s.dur||1.5,pl=ttPourPlan(d,s);
+  if(pl){glFx(d,'pour',[pl.k,pl.idx,pl.col]);S.focusI=pl.idx[0]}else if(s.fx)glFx(d,s.fx[0],s.fx.slice(1));
+  const pd=i=>pl&&pl.idx.includes(i)?POUR_T.first+pl.idx.indexOf(i)*POUR_T.each:0;
   ['lamp','heat','bridge','wired','hold','holdAt','flameT','meter','smokeCol','sparkAt','flashCol'].forEach(k=>{if(s[k]!==undefined)S[k]=s[k]});
   if(s.set)s.set(S);
-  const tos=s.to||[],mode=s.mix||(s.fx&&s.fx[0]==='drop'?'top':'all');tos.forEach(([i,p])=>{S.anims.push({i,mode,from:Object.assign({},S.ves[i]),to:p,t:0,dur:p.dur||dur,delay:p.delay||0})});
+  const tos=s.to||[],mode=s.mix||(s.fx&&s.fx[0]==='drop'?'top':'all');tos.forEach(([i,p])=>{S.anims.push({i,mode,from:Object.assign({},S.ves[i]),to:p,t:0,dur:p.dur||dur,delay:(p.delay||0)+pd(i)})});
   (s.item||[]).forEach(([i,p])=>{S.anims.push({it:i,from:Object.assign({},S.items[i]),to:p,t:0,dur:p.dur||dur,delay:p.delay||0})});
   (s.glob?[].concat(s.glob):[]).forEach(p=>S.anims.push({g:1,from:{},to:p,t:0,dur:p.dur||dur,delay:p.delay||0}));
   (s.seq||[]).forEach(([t,o])=>S.seq.push({t,o}));
@@ -2540,7 +2547,7 @@ function ttRun(d,s){const S=d.st,dur=s.dur||1.5;
   S.focusI=s.at!=null?s.at:tos.length?tos[0][0]:S.focusI;
   if(s.msg)glSay(d,null,s.msg[0],s.msg[2]||'',s.msg[1]||'');
   if(s.eq)[].concat(s.eq).forEach(e=>S.eq.add(e));
-  S.after=s.after||null;S.waitMsg=s.wait||null;S.run=true}
+  S.after=s.after||null;S.waitMsg=s.wait||null;S.run=true;return !!pl}
 function ttTick(d,dt){const S=d.st;
   S.anims=S.anims.filter(a=>{a.t+=dt;const v=a.g?S:a.it!=null?S.items[a.it]:S.ves[a.i];if(!a.s&&a.t>=a.delay){a.s=1;a.from=Object.assign({},v)}const k=Math.min(1,Math.max(0,(a.t-a.delay)/a.dur));
     if(k>0)for(const p in a.to){if(p==='dur'||p==='delay')continue;const f=a.from[p],t=a.to[p];
@@ -2562,9 +2569,10 @@ const srgb=(col,c)=>col.set(c).convertSRGBToLinear();
 function buildTT(B,d){
   const {T,V,scene,mesh,glassMat,tubeGeo,fillPts,bandGeo,softTex,canvasTex}=B,sp=d.sp,S=()=>d.st;
   /* lọ hóa chất */
+  const BT={};
   (sp.reagents||[]).forEach((r,i)=>{const row=i<6?0:1,x=(sp.bx!=null?sp.bx:-23)+(i%6)*4.7,z=row?-15:-8.5;
     const t=B.bottle(x,z,r.tint!=null?r.tint:0xffffff,r.glass||0.1,r.cap||0x1f5fa8,()=>r.f,r.sub||'',toHex(r.col||'#e8f0f4'));
-    t.group.scale.setScalar(0.85);B.pickable(t.group,r.k);B.tag(t.group,r.tag||r.f,r.k,[0,row?13.2:(i%2?11.8:9.8),0])});
+    t.group.scale.setScalar(0.85);BT[r.k]={g:t.group,home:t.group.position.clone(),ry:t.group.rotation.y,cap:t.group.children[2],col:toHex(r.col||'#e8f0f4')};B.pickable(t.group,r.k);B.tag(t.group,r.tag||r.f,r.k,[0,row?13.2:(i%2?11.8:9.8),0])});
   /* dụng cụ chứa: ống nghiệm trên giá, cốc thủy tinh, bát sứ */
   const tubes=sp.vessels.filter(v=>(v.kind||'tube')==='tube').length,holes=tubes?B.rack(sp.rackX!=null?sp.rackX:-2,0,[]):[];
   let ti=0;
@@ -2607,7 +2615,11 @@ function buildTT(B,d){
     else if(kind==='beaker'){
       const strip=mesh(new T.BoxGeometry(1.4,11,0.12),o.solM,{at:[0,6.2,0]});
       const na=mesh(new T.SphereGeometry(0.42,16,12),new T.MeshStandardMaterial({color:0xd8dde0,roughness:0.15,metalness:0.6}),{});
-      Object.assign(o.sol,{strip,na});[strip,na].forEach(m=>{m.visible=false;sg.add(m)})}
+      Object.assign(o.sol,{strip,na});[strip,na].forEach(m=>{m.visible=false;sg.add(m)});
+      /* hiệu ứng mẩu Na chạy trên mặt nước: gợn sóng, vệt base loang ra, hơi trắng bốc lên */
+      const ringG=new T.RingGeometry(0.32,0.42,40),dotG=new T.CircleGeometry(0.55,24),mk2=(geo,c)=>{const m=mesh(geo,new T.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide}),{cast:false});m.rotation.x=-Math.PI/2;m.renderOrder=4;m.visible=false;g.add(m);return{m,life:1}};
+      o.naFx={ring:Array.from({length:10},()=>mk2(ringG,0xffffff)),trail:Array.from({length:26},()=>mk2(dotG,0xf06aa5)),
+        puff:Array.from({length:8},()=>{const m=new T.Sprite(new T.SpriteMaterial({map:fumeTex,transparent:true,depthWrite:false,opacity:0}));m.renderOrder=5;m.visible=false;g.add(m);return{m,life:1}}),aR:0,aT:0,aP:0}}
     else{const chunk=mesh(new T.ConeGeometry(1.7,1.3,24),new T.MeshStandardMaterial({color:0xcccccc,roughness:0.85}),{at:[0,1.05,0]});o.sol.chunk=chunk;chunk.visible=false;sg.add(chunk)}
     if(vd.label!==false){B.pickable(g,'ves'+i);B.tag(g,vd.tag||(kind==='tube'?vd.name.split(' · ')[0]:vd.name),'ves'+i,[0,kind==='tube'?16.4:o.top+2,0])}
     o.mv=1;o.from=o.home.clone();o.to=o.home.clone();o.at='home';o.shakeT=-1;
@@ -2672,7 +2684,29 @@ function buildTT(B,d){
   const EX=sp.extra?sp.extra(B,{VS,LP,S,srgb}):null;
   const steam=Array.from({length:8},(_,i)=>{const sp2=new T.Sprite(new T.SpriteMaterial({map:smokeTex,transparent:true,depthWrite:false,opacity:0}));sp2.userData.t=i/8;scene.add(sp2);return sp2});
   const st={shakeI:-1,shakeT:-1};
-  function frame(dt,now){const s=S();
+  /* dòng chất lỏng rót từ miệng lọ */
+  const strM=new T.MeshPhysicalMaterial({color:0xe8f0f4,transparent:true,opacity:0,roughness:0.05,clearcoat:1,depthWrite:false});
+  const stream=mesh(new T.CylinderGeometry(0.15,0.2,1,12,1,true),strM,{cast:false});stream.renderOrder=5;stream.visible=false;scene.add(stream);
+  let PO=null,camW=0,camLock=false;const BH=7.5,mouthOf=o=>o.g.position.clone().add(new T.Vector3(0.15,o.top+(o.kind==='tube'?0.9:2.2),0));
+  /* nâng nhẹ góc nhìn khi rót vào ống nghiệm cao để thấy cả lọ */
+  const camLift=w=>{const dw=(w-camW)*4.5;if(Math.abs(dw)<1e-5)return;camW=w;B.ctl.target.y+=dw;B.cam.position.y+=dw};
+  const pose=(P,a,lift)=>({p:new T.Vector3(P.x+BH*Math.sin(a)+0.4,P.y-BH*Math.cos(a)+lift,P.z),a});
+  function pourFrame(dt){if(!PO){if(camW>0&&!camLock)camLift(Math.max(0,camW-dt*1.5));return}PO.t+=dt;const b=BT[PO.k];if(!b){PO=null;return}const g=b.g,E=POUR_T.each,n=PO.idx.length,tEnd=0.45+n*E+0.9;
+    if(!camLock&&PO.idx.some(i=>VS[i]&&VS[i].kind==='tube')){const w=Math.min(1,PO.t/0.8,Math.max(0,(tEnd-PO.t)/0.8));camLift(w*w*(3-2*w))}
+    let p,a=0,str=0,tgt=null;
+    if(PO.t<0.45){const k=PO.t/0.45;p=b.home.clone().add(new T.Vector3(0,3*Math.sin(k*Math.PI/2),0));}
+    else if(PO.t<0.45+n*E){const j=Math.min(n-1,Math.floor((PO.t-0.45)/E)),u=PO.t-0.45-j*E,o=VS[PO.idx[j]],P=mouthOf(o),A=pose(P,0.55,2.2),Bp=pose(P,1.95,0);tgt=o;
+      const from=j===0?b.home.clone().add(new T.Vector3(0,3,0)):pose(mouthOf(VS[PO.idx[j-1]]),0.55,2.2).p;
+      if(u<0.8){const k=u/0.8;p=B.arcPos(from,A.p,k,4);a=0.55*k}
+      else if(u<1.15){const k=(u-0.8)/0.35,e=k*k*(3-2*k);p=A.p.clone().lerp(Bp.p,e);a=0.55+(1.95-0.55)*e}
+      else if(u<2.05){p=Bp.p.clone();a=1.95+Math.sin(u*9)*0.02;str=Math.min(1,(u-1.15)/0.12,(2.05-u)/0.15);if(!PO.snd[j]){PO.snd[j]=1;SFX.pour()}}
+      else{const k=(u-2.05)/0.3,e=k*k*(3-2*k);p=Bp.p.clone().lerp(A.p,e);a=1.95-(1.95-0.55)*e}}
+    else if(PO.t<tEnd){const k=(PO.t-0.45-n*E)/0.9,from=pose(mouthOf(VS[PO.idx[n-1]]),0.55,2.2).p;p=B.arcPos(from,b.home.clone(),k,5);a=0.55*(1-k)}
+    else{g.position.copy(b.home);g.rotation.set(0,b.ry,0);b.cap.visible=true;stream.visible=false;PO=null;return}
+    g.position.copy(p);g.rotation.set(0,a>0.01?0:b.ry,a);b.cap.visible=PO.t<0.3||PO.t>tEnd-0.3;
+    stream.visible=str>0.01&&!!tgt;if(stream.visible){const P=mouthOf(tgt),y1=tgt.g.position.y+Math.max(tgt.h,0.2)+(tgt.kind==='beaker'?0.18:tgt.kind==='tube'?0:0.45),L=Math.max(0.3,P.y-y1);
+      stream.position.set(P.x-0.15+Math.sin(PO.t*17)*0.03,y1+L/2,P.z);stream.scale.set(0.8+Math.sin(PO.t*23)*0.12,L,0.8);strM.opacity=0.85*str;srgb(strM.color,PO.col);if(strM.color.r+strM.color.g+strM.color.b>2.2)strM.color.multiply(new T.Color(0.72,0.84,0.95))}}
+  function frame(dt,now){const s=S();pourFrame(dt);
     VS.forEach((o,i)=>{const v=s.ves[i];
       /* di chuyển ống tới đèn cồn khi đun */
       const want=(o.kind==='tube'&&s.heat===i)?'lamp':'home';
@@ -2707,7 +2741,18 @@ function buildTT(B,d){
       /* chất rắn */
       for(const k in o.sol)o.sol[k].visible=v.solid===k;
       if(v.solid){srgb(o.solM.color,hmix(v.solidCol,v.coatCol,Math.min(1,v.coat)));o.solM.metalness=v.coat>0.5?0.35:0.75;o.solM.roughness=0.3+v.coat*0.5;
-        if(v.solid==='na'){const sz=Math.max(0.05,v.size),a=now/700;o.sol.na.scale.setScalar(sz);o.sol.na.position.set(Math.cos(a)*1.8*Math.min(1,v.gas*2),h+0.25,Math.sin(a*1.3)*1.6*Math.min(1,v.gas*2));o.sol.na.visible=sz>0.06}
+        if(v.solid==='na'){const sz=Math.max(0.05,v.size),t=now/1000,act=Math.min(1,v.gas*2);o.sol.na.scale.setScalar(sz);
+          const px=(Math.cos(t*2.3)*1.45+Math.sin(t*3.7+1)*0.65)*act,pz=(Math.sin(t*1.9)*1.25+Math.cos(t*4.3)*0.55)*act;
+          o.sol.na.position.set(px,h+0.25+Math.sin(t*31)*0.03*act,pz);o.sol.na.rotation.y=t*7;o.sol.na.visible=sz>0.06;
+          const F=o.naFx;if(F&&act>0.05&&o.sol.na.visible){const ys=h+0.2,trailCol=sp.naTrail;
+            const spawn=(arr,k)=>{const q=arr.find(z=>z.life>=1);if(q){q.life=0;q.m.position.set(px,ys+(k||0),pz);q.m.visible=true}return q};
+            F.aR+=dt;if(F.aR>0.16){F.aR=0;spawn(F.ring,0.01)}
+            if(trailCol){F.aT+=dt;if(F.aT>0.11){F.aT=0;const q=spawn(F.trail,0.005);if(q){srgb(q.m.material.color,trailCol);q.m.rotation.z=Math.random()*6}}}
+            F.aP+=dt;if(F.aP>0.28){F.aP=0;const q=spawn(F.puff,0.4);if(q)q.m.material.rotation=Math.random()*6}}}
+        if(o.naFx){const F=o.naFx;
+          F.ring.forEach(q=>{if(q.life>=1){q.m.visible=false;return}q.life=Math.min(1,q.life+dt/0.9);q.m.scale.setScalar(1+q.life*4.5);q.m.material.opacity=(1-q.life)*0.45});
+          F.trail.forEach(q=>{if(q.life>=1){q.m.visible=false;return}q.life=Math.min(1,q.life+dt/2.6);q.m.scale.setScalar(0.6+q.life*2.6);q.m.material.opacity=(1-q.life)*0.5});
+          F.puff.forEach(q=>{if(q.life>=1){q.m.visible=false;return}q.life=Math.min(1,q.life+dt/1.3);q.m.position.y+=dt*2.2;q.m.scale.setScalar(0.8+q.life*2.2);q.m.material.opacity=Math.sin(q.life*Math.PI)*0.4})}
         if(v.solid==='chunk'){const cm=o.sol.chunk.material;cm.emissive.setRGB(1,0.32,0.05);cm.emissiveIntensity=v.glow*2.2;srgb(o.sol.chunk.material.color,hmix(v.solidCol,v.coatCol,Math.min(1,v.coat)));o.sol.chunk.scale.set(1+v.size*0.15,0.8+v.size*0.6,1+v.size*0.15)}}
     });
     /* nguồn tia lửa / chớp sáng */
@@ -2727,8 +2772,8 @@ function buildTT(B,d){
       else{f.material.color.set(s.flame);f.material.opacity=0.28+tint*0.42;f.scale.set((2.6+tint*1.9)*fx,(4.2+tint*3.4)*fy,1);f.position.set(LP.x,LP.y+7.4+tint*1.6,LP.z)}});
     lampL.intensity=lit?(0.4+tint*0.9)*(0.86+Math.sin(now/53)*0.08+Math.sin(now/131)*0.06):0;if(lit)srgb(lampL.color,s.flame);
     /* âm thanh theo hiện tượng: lửa cháy, sủi bọt, khí thoát ra, tia lửa, tiếng nổ bùng */
-    {let fz=0,fu=0;VS.forEach((o,i)=>{const v=s.ves[i];if(v.v>0||v.solid)fz=Math.max(fz,Math.min(1,v.gas)+((o.at==='lamp'&&o.mv>=1&&s.lamp)?0.35:0));fu=Math.max(fu,v.fume||0,(v.fumeOut||0))});
-      SFX.level('flame',lit?0.55+tint*0.5:0);SFX.level('fizz',fz);SFX.level('crackle',s.sparks);SFX.level('hiss',Math.max(s.smoke*0.7,fu*0.4,s.sFire*0.8));
+    {let fz=0,fu=0,na=0;VS.forEach((o,i)=>{const v=s.ves[i];if(v.solid==='na'&&v.size>0.06)na=Math.max(na,Math.min(1,v.gas*1.5));if(v.v>0||v.solid)fz=Math.max(fz,Math.min(1,v.gas)+((o.at==='lamp'&&o.mv>=1&&s.lamp)?0.35:0));fu=Math.max(fu,v.fume||0,(v.fumeOut||0))});
+      SFX.level('flame',lit?0.55+tint*0.5:0);SFX.level('fizz',fz);SFX.level('crackle',Math.max(s.sparks,na*0.22));SFX.level('hiss',Math.max(s.smoke*0.7,fu*0.4,s.sFire*0.8,na*0.85));
       snd.boomT-=dt;if(s.flash>=0.95&&snd.flash<0.95&&s.sparks>0.5){snd.boomT=1.5;SFX.boom(1);shake3d(B.renderer.domElement,2.4)}else if(snd.boomT<=0&&s.flash>=0.6&&snd.flash<0.6){snd.boomT=1;SFX.ignite()}snd.flash=s.flash;SFX.tick(dt)}
     /* mẫu vật và tay cầm */
     let hp=null;
@@ -2747,7 +2792,7 @@ function buildTT(B,d){
     smoke.forEach((m,i)=>{const u=m.userData;u.t=(u.t+dt*0.35)%1;m.material.opacity=s.smoke*Math.sin(u.t*Math.PI)*0.55;m.visible=s.smoke>0.02;m.material.color.set(s.smokeCol);m.position.copy(fireP).add(new T.Vector3(Math.sin(u.t*5+i)*0.8,1.5+u.t*9,Math.cos(i)*0.6));m.scale.setScalar(1+u.t*4)});
     if(meterTex){const txt=vf(Math.max(0,s.meter),2)+' V';if(txt!==lastM){lastM=txt;meterTex.txt=txt;meterTex.redraw()}bridge.visible=!!s.bridge;wires.forEach(w=>w.visible=!!s.wired)}
     const fo=VS[s.focusI]||VS[0];if(fo)dk.update(dt,fo.g.position.y+fo.top,fo.g.position.y+Math.max(fo.h,0.3),fo.g.position.x,fo.g.position.z)}
-  return{frame,fx(n,a){if(n==='drop'&&VS.length){const i=a[0]||0;S().focusI=i;dk.start(a[1]!=null?toHex(a[1]):0xe6eef2)}if(n==='shake'){st.shakeI=a[0]||0;st.shakeT=0}},
+  return{frame,onFocus(on){camW=0;camLock=on},fx(n,a){if(n==='pour'&&BT[a[0]]){if(PO){const b=BT[PO.k];b.g.position.copy(b.home);b.g.rotation.set(0,b.ry,0);b.cap.visible=true}PO={k:a[0],idx:a[1],col:a[2],t:0,snd:{}}}if(n==='drop'&&VS.length){const i=a[0]||0;S().focusI=i;dk.start(a[1]!=null?toHex(a[1]):0xe6eef2)}if(n==='shake'){st.shakeI=a[0]||0;st.shakeT=0}},
     aim(c){const s=S();let p,y,dz=9.6;if(sp.aim==='lamp'&&lamp&&!(s.holdAt==='in'&&s.hold>=0)){p=LP.clone();y=8;dz=13}else{const o=VS[s.holdAt==='in'&&sp.holdIn!=null?sp.holdIn:s.focusI]||VS[0];p=o.g.position.clone();y=o.kind==='tube'?Math.max(2.4,o.h*0.62):o.kind==='beaker'?4.5:o.kind==='jar'?8:1.5;dz=o.kind==='tube'?9.6:o.kind==='beaker'?15:o.kind==='jar'?24:9}
       c.position.copy(p).add(new T.Vector3(-1.8,y+1.6,dz));c.lookAt(p.x,p.y+y,p.z)},
     focusTarget:()=>{const o=VS[S().focusI]||VS[0];return o?o.g.position.clone().add(new T.Vector3(0,5,0)):LP.clone().add(new T.Vector3(0,6,0))},focusOff:[5,11,19]};
@@ -3126,13 +3171,14 @@ ttLab({id:'kln',route:'lab-kiem-nuoc',ch:['chuong-7','Chương 7. Nguyên tố n
   title:'Phòng lab 3D: sodium và magnesium tác dụng với nước',
   intro:'So sánh khả năng phản ứng với nước của kim loại nhóm IA (sodium) và nhóm IIA (magnesium), dùng phenolphthalein để nhận ra base tạo thành.',
   zoomCap:'cốc nước',lamp:true,lampPos:[19,0,3],rackX:9,cam:[-1,25,52],tgt:[0,6,0],
+  naTrail:'#f06aa5',
   reagents:[{k:'h2o',f:'H₂O',sub:'nước cất',col:'#e8f0f4',cap:0x2a7fc4},{k:'phe',f:'Phenolphthalein',sub:'chỉ thị',col:'#eef2f4',cap:0xc2185b},
     {k:'na',f:'Na',sub:'ngâm trong dầu hỏa',col:'#d9b45a',cap:0x5d4037,tint:0xc9a24e,glass:0.25}],
   vessels:[{kind:'beaker',name:'Cốc nước · Na',pos:[-4,0,4],tag:'Cốc nước'},{name:'Ống nghiệm · Mg'}],
   tools:[['h2o','Nước cất','rót vào dụng cụ'],['phe','Phenolphthalein','2 giọt'],['na','Mẩu Na','bằng hạt đậu xanh'],['mg','Băng Mg','đã đánh sạch'],['lamp','Đèn cồn','đun ống nghiệm']],
   steps:[
     {key:'h2o',label:'Rót khoảng 100 mL nước vào cốc thủy tinh.',hint:'Bấm lọ nước cất để rót vào cốc.',to:[[0,{v:100,col:'#e3eef3',op:0.25,desc:'Nước cất'}]],msg:['Rót nước vào cốc.','']},
-    {key:'phe',label:'Nhỏ 2 giọt phenolphthalein vào cốc nước.',hint:'Bấm lọ phenolphthalein.',to:[[0,{desc:'Không màu'}]],msg:['Nước không đổi màu.','Phenolphthalein không màu trong môi trường trung tính.']},
+    {key:'phe',label:'Nhỏ 2 giọt phenolphthalein vào cốc nước.',hint:'Bấm lọ phenolphthalein.',fx:['drop',0,'#eef2f4'],to:[[0,{desc:'Không màu'}]],msg:['Nước không đổi màu.','Phenolphthalein không màu trong môi trường trung tính.']},
     {key:'na',label:'Dùng kẹp lấy mẩu Na (bằng hạt đậu xanh), thấm khô dầu, thả vào cốc nước.',hint:'Bấm lọ Na để thả mẩu sodium vào cốc.',dur:9,at:0,eq:'e1',wait:'Quan sát mẩu sodium trên mặt nước…',
       to:[[0,{solid:'na',size:1,gas:1,dur:0.3}],[0,{col:'#f06aa5',op:0.5,dur:6,delay:0.4,desc:'Dung dịch hóa hồng'}],[0,{size:0,gas:0,delay:6.5,dur:2,desc:'Na tan hết; dung dịch màu hồng'}]],
       msg:['Mẩu Na nổi trên mặt nước, nóng chảy thành giọt tròn sáng như bạc, chạy nhanh trên mặt nước, kêu xèo xèo, nhỏ dần rồi tan hết; dung dịch chuyển màu hồng.','Na nhẹ hơn nước; phản ứng tỏa nhiều nhiệt làm Na (nóng chảy ở 98 °C) chảy thành giọt; khí H₂ sinh ra đẩy giọt Na chạy trên mặt nước. NaOH tạo thành làm phenolphthalein hóa hồng.']},
